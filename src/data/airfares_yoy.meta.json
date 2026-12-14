@@ -1,0 +1,15 @@
+{
+  "name": "airfares_yoy",
+  "source": "derived",
+  "fetched_at": "2026-10-14T16:11:31Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 754,
+  "first_date": "1963-12-01",
+  "last_date": "2026-09-01",
+  "last_value": 22.45,
+  "fred_inputs": {
+    "c": "CUUR0000SETG01"
+  },
+  "expr": "100 * (c / dplyr::lag(c, 12) - 1)"
+}

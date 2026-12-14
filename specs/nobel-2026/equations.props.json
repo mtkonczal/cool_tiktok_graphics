@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "eyebrow": "Hall (1978)",
+      "rows": [
+        { "tex": "u'(C_t) = \\beta\\, \\mathbb{E}_t\\!\\left[(1+r_{t+1})\\, u'(C_{t+1})\\right]", "label": "consumption Euler" }
+      ]
+    },
+    {
+      "eyebrow": "Woodford · New Keynesian",
+      "rows": [
+        { "tex": "x_t = \\mathbb{E}_t x_{t+1} - \\sigma\\left(i_t - \\mathbb{E}_t \\pi_{t+1} - r^n_t\\right)", "label": "IS: demand" },
+        { "tex": "\\pi_t = \\beta\\, \\mathbb{E}_t \\pi_{t+1} + \\kappa\\, x_t", "label": "Phillips curve" },
+        { "tex": "i_t = r^n_t + \\phi_\\pi \\pi_t + \\phi_x x_t", "label": "Taylor rule" }
+      ]
+    }
+  ],
+  "holdSeconds": 6
+}

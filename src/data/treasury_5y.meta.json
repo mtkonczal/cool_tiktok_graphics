@@ -1,0 +1,15 @@
+{
+  "name": "treasury_5y",
+  "source": "fred_treasury",
+  "fetched_at": "2026-09-26T20:59:44Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 16889,
+  "first_date": "1962-01-02",
+  "last_date": "2026-09-25",
+  "last_value": 4.98,
+  "fred_id": "DGS5",
+  "treasury_col": "5 Yr",
+  "treasury_appended_dates": ["2026-09-25"],
+  "frequency": "daily"
+}

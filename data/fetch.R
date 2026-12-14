@@ -44,8 +44,11 @@ is_stale <- function(meta_path, max_age_days = 7) {
 # `frequency` gates the expected gap between consecutive dates -- "monthly"
 # (default, every series before labor_share) expects 27-32 days; "quarterly"
 # expects 85-95 days (calendar quarters run 90-92 days, plus slack for
-# 28/29-day Februaries). Passed through from spec$frequency so a new
-# non-monthly series doesn't have to fight this check to get fetched.
+# 28/29-day Februaries); "daily" expects 1-10 days (FRED only carries rows
+# for days markets/NYMEX are actually open, so a weekend is a 3-day gap and
+# a stacked holiday+weekend, e.g. Christmas/New Year, can run past a week).
+# Passed through from spec$frequency so a new non-monthly series doesn't
+# have to fight this check to get fetched.
 sanity_check <- function(name, df, frequency = "monthly") {
   d <- df$date
   if (is.unsorted(d, strictly = TRUE)) {
@@ -55,7 +58,7 @@ sanity_check <- function(name, df, frequency = "monthly") {
     stop(name, ": duplicate dates found")
   }
   gaps <- as.numeric(diff(d))
-  gap_bounds <- if (frequency == "quarterly") c(85, 95) else c(27, 32)
+  gap_bounds <- if (frequency == "annual") c(365, 366) else if (frequency == "quarterly") c(85, 95) else if (frequency == "daily") c(1, 10) else c(27, 32)
   if (any(gaps < gap_bounds[1] | gaps > gap_bounds[2])) {
     stop(name, sprintf(": non-%s cadence detected (gap outside %d-%d days)", frequency, gap_bounds[1], gap_bounds[2]))
   }
@@ -64,8 +67,8 @@ sanity_check <- function(name, df, frequency = "monthly") {
   present <- !is.na(v)
   if (!any(present)) stop(name, ": every value is NA")
 
-  trailing_n <- if (frequency == "quarterly") 4 else 12
-  min_window <- if (frequency == "quarterly") 3 else 6
+  trailing_n <- if (frequency == "annual") 5 else if (frequency == "quarterly") 4 else if (frequency == "daily") 20 else 12
+  min_window <- if (frequency == "annual") 3 else if (frequency == "quarterly") 3 else if (frequency == "daily") 10 else 6
   last_present_idx <- max(which(present))
   window <- v[max(1, last_present_idx - trailing_n):(last_present_idx - 1)]
   window <- window[!is.na(window)]
@@ -95,6 +98,52 @@ fetch_one <- function(name, spec) {
     pull_args <- list(spec$id)
     names(pull_args) <- "value"
     df <- do.call(getFRED, pull_args)
+  } else if (spec$source == "fred_treasury") {
+    # FRED history (H.15 constant-maturity yields) plus any newer trading
+    # days appended straight from Treasury's own Daily Par Yield Curve CSV.
+    # H.15's CMT series ARE Treasury's par yield curve, but FRED posts them
+    # with a ~1 business day lag (a Friday close shows up on FRED the
+    # following Monday) -- this closes that gap without switching the whole
+    # history to a different source. Fails loudly if Treasury and FRED
+    # disagree on any overlapping date, so a column mix-up or a methodology
+    # change can't silently splice two different series together.
+    pull_args <- list(spec$id)
+    names(pull_args) <- "value"
+    df <- do.call(getFRED, pull_args)
+    df <- df[order(df$date), c("date", "value")]
+    fred_last <- max(df$date[!is.na(df$value)])
+    years <- seq(as.integer(format(fred_last, "%Y")), as.integer(format(Sys.Date(), "%Y")))
+    ust <- do.call(rbind, lapply(years, function(y) {
+      url <- sprintf(
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv",
+        y, y
+      )
+      message("  treasury par yield curve ", y)
+      raw <- read.csv(url, check.names = FALSE, stringsAsFactors = FALSE)
+      if (!(spec$treasury_col %in% names(raw))) {
+        stop(name, ": column '", spec$treasury_col, "' not in Treasury's ", y, " CSV (have: ", paste(names(raw), collapse = ", "), ")")
+      }
+      data.frame(date = as.Date(raw$Date, format = "%m/%d/%Y"), value = as.numeric(raw[[spec$treasury_col]]))
+    }))
+    ust <- ust[!is.na(ust$value), ]
+    overlap <- merge(df[!is.na(df$value), ], ust, by = "date", suffixes = c("_fred", "_ust"))
+    if (nrow(overlap) == 0) stop(name, ": no overlapping dates between FRED and Treasury to cross-check")
+    bad <- overlap[abs(overlap$value_fred - overlap$value_ust) > 1e-9, ]
+    if (nrow(bad) > 0) {
+      stop(name, ": FRED and Treasury disagree on ", nrow(bad), " overlapping date(s), e.g. ",
+           format(bad$date[1]), " FRED ", bad$value_fred[1], " vs Treasury ", bad$value_ust[1])
+    }
+    message(sprintf("  cross-checked %d overlapping dates: FRED == Treasury", nrow(overlap)))
+    appended <- ust[ust$date > max(df$date), ]
+    appended <- appended[order(appended$date), ]
+    if (nrow(appended) > 0) {
+      message("  appended from Treasury: ", paste(format(appended$date), collapse = ", "))
+    }
+    # A FRED row past fred_last (a trailing NA placeholder) would sit before
+    # an appended date; drop trailing NA rows first so dates stay unique.
+    df <- df[df$date <= fred_last | !is.na(df$value), ]
+    df <- rbind(df, appended)
+    treasury_appended <- format(appended$date)
   } else if (spec$source == "derived") {
     inputs <- spec$inputs
     df <- do.call(getFRED, inputs)
@@ -180,6 +229,60 @@ fetch_one <- function(name, spec) {
       date = as.Date(sprintf("%d-%02d-01", filtered$Year, (filtered$Qtr - 1) * 3 + 1)),
       value = filtered$Value
     )
+  } else if (spec$source == "csv") {
+    # An already-computed series sitting in another project's CSV -- e.g. a
+    # blog repo's own CPS-microdata output that FRED/BLS don't publish
+    # (native-born job-finding rates, wage percentiles). This pulls nothing
+    # from the network: the upstream script that wrote the CSV is the real
+    # source, and the meta sidecar records that file's md5 plus the upstream
+    # repo's git commit so the vintage is traceable. `filter` and `expr` are
+    # R expressions eval'd against the CSV's own columns (same convention as
+    # "derived"); `date_expr` defaults to an ISO `date` column. `expr` runs
+    # on the filtered rows BEFORE missing months are filled in, so a rolling
+    # mean over available observations matches the upstream chart exactly.
+    csv_path <- spec$csv
+    if (is.null(csv_path) || !file.exists(csv_path)) {
+      stop(name, ": csv '", csv_path %||% "<missing>", "' not found (path is relative to this repo's root)")
+    }
+    raw <- read.csv(csv_path, stringsAsFactors = FALSE)
+    if (!is.null(spec$filter)) {
+      raw <- raw[eval(parse(text = spec$filter), envir = raw), , drop = FALSE]
+    }
+    if (nrow(raw) == 0) stop(name, ": filter ", spec$filter %||% "<none>", " matched no rows in ", csv_path)
+    raw$date <- eval(parse(text = spec$date_expr %||% "as.Date(date)"), envir = raw)
+    # Optional `with`: extra series from the SAME csv, name -> filter, merged in
+    # by date as new columns (value taken from `with_col`, default "Value")
+    # before `expr` runs -- e.g. nominal wages deflated by a price index from
+    # another BEA table. Unmatched dates become NA. Absent = no change.
+    if (!is.null(spec$with)) {
+      full <- read.csv(csv_path, stringsAsFactors = FALSE)
+      for (nm in names(spec$with)) {
+        sub <- full[eval(parse(text = spec$with[[nm]]), envir = full), , drop = FALSE]
+        if (nrow(sub) == 0) stop(name, ": with-filter for '", nm, "' matched no rows in ", csv_path)
+        sub_dates <- eval(parse(text = spec$date_expr %||% "as.Date(date)"), envir = sub)
+        raw[[nm]] <- sub[[spec$with_col %||% "Value"]][match(raw$date, sub_dates)]
+      }
+    }
+    raw <- raw[order(raw$date), ]
+    df <- data.frame(date = raw$date, value = eval(parse(text = spec$expr), envir = raw))
+    # Upstream CSVs omit months with no observation (e.g. no CPS in October
+    # 2025) rather than writing NA; fill them in so the line shows a gap and
+    # sanity_check's cadence test still holds.
+    if ((spec$frequency %||% "monthly") == "monthly") {
+      grid <- data.frame(date = seq(min(df$date), max(df$date), by = "month"))
+      df <- merge(grid, df, by = "date", all.x = TRUE)
+    }
+    csv_md5 <- unname(tools::md5sum(csv_path))
+    csv_repo <- dirname(normalizePath(csv_path))
+    csv_commit <- tryCatch(
+      system2("git", c("-C", shQuote(csv_repo), "rev-parse", "--short", "HEAD"), stdout = TRUE, stderr = FALSE),
+      error = function(e) NA_character_
+    )
+    csv_dirty <- tryCatch(
+      length(system2("git", c("-C", shQuote(csv_repo), "status", "--porcelain", "--", shQuote(normalizePath(csv_path))),
+                     stdout = TRUE, stderr = FALSE)) > 0,
+      error = function(e) NA
+    )
   } else {
     stop(name, ": unknown source '", spec$source, "'")
   }
@@ -211,6 +314,10 @@ fetch_one <- function(name, spec) {
   )
   if (spec$source == "fred") {
     meta$fred_id <- spec$id
+  } else if (spec$source == "fred_treasury") {
+    meta$fred_id <- spec$id
+    meta$treasury_col <- spec$treasury_col
+    meta$treasury_appended_dates <- I(treasury_appended)
   } else if (spec$source == "derived") {
     meta$fred_inputs <- spec$inputs
     meta$expr <- spec$expr
@@ -224,6 +331,14 @@ fetch_one <- function(name, spec) {
     meta$bls_xlsx_url <- spec$url
     meta$bls_xlsx_sheet <- spec$sheet
     meta$bls_xlsx_filters <- spec$filters
+  } else if (spec$source == "csv") {
+    meta$csv <- spec$csv
+    meta$csv_md5 <- csv_md5
+    meta$csv_mtime <- strftime(file.mtime(spec$csv), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+    meta$csv_repo_commit <- if (length(csv_commit)) csv_commit[1] else NA
+    meta$csv_uncommitted <- csv_dirty
+    if (!is.null(spec$filter)) meta$filter <- spec$filter
+    meta$expr <- spec$expr
   }
   if (!is.null(spec$frequency)) meta$frequency <- spec$frequency
   write(toJSON(meta, auto_unbox = TRUE, null = "null", digits = NA, pretty = TRUE), meta_path)

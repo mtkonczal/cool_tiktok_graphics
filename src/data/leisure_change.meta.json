@@ -1,13 +1,13 @@
 {
   "name": "leisure_change",
   "source": "derived",
-  "fetched_at": "2026-09-04T00:16:04Z",
+  "fetched_at": "2026-09-04T19:44:35Z",
   "units": "count",
   "decimals": 0,
-  "row_count": 1051,
+  "row_count": 1052,
   "first_date": "1939-01-01",
-  "last_date": "2026-07-01",
-  "last_value": -40,
+  "last_date": "2026-08-01",
+  "last_value": 62,
   "fred_inputs": {
     "v": "USLAH"
   },

@@ -1,0 +1,24 @@
+{
+  "id": "pfd",
+  "type": "category-bar",
+  "theme": "butter_on_espresso",
+  "chrome": {
+    "title": "Underlying demand",
+    "subtitle": "Real growth, annual rate, Q3 2026"
+  },
+  "categories": [
+    {
+      "ref": "gdp_growth_saar",
+      "label": "GDP",
+      "revealAt": 0.9
+    },
+    {
+      "ref": "private_final_demand_saar",
+      "label": "Private final demand",
+      "revealAt": 1.8,
+      "color": "accent"
+    }
+  ],
+  "revealSeconds": 2.8,
+  "holdSeconds": 2.8
+}

@@ -36,6 +36,12 @@ to actually do something.
   `4.0.515` exactly, not `^4.0.290`) so the lockfile is what actually
   determines what renders, not whatever `npm install` feels like resolving
   that day.
+- **Media is never committed.** Every video, audio, and image file
+  (`.mp4`/`.mov`/`.wav`/`.png`/`.jpg`/…, any case), everything under
+  `public/` except `public/fonts/`, `build/`, and raw auto-transcripts are
+  gitignored repo-wide. A TikTok's footage and stills are one-off working
+  files: make the video, post it, move on. Scripts, specs, `src/`, and `.md`
+  notes are what's tracked. Don't `git add -f` media.
 - **What's committed and why**: `node_modules/` and `out/` are gitignored —
   `out/` because an mp4 is derived (spec + committed data + this code
   reproduce it exactly) and is an already-compressed binary git can't delta.
@@ -103,6 +109,21 @@ Then:
 ```bash
 Rscript data/fetch.R vu_ratio          # writes src/data/vu_ratio.json + .meta.json
 ```
+
+**`"source": "csv"`** reads an already-computed series out of another
+project's CSV (e.g. a blog repo's CPS-microdata output that FRED/BLS don't
+publish). Fields: `csv` (path relative to this repo's root), optional
+`filter` (R expression over the CSV's columns, e.g. `"window == 6 & pctile
+== 'p10'"`), optional `date_expr` (defaults to `as.Date(date)`), and `expr`
+(R expression, e.g. `"100 * yoy"`). `expr` runs on the filtered rows *before*
+missing months are filled with null, so a rolling mean over available
+observations matches the upstream chart exactly. Nothing is downloaded --
+the meta sidecar records the CSV's md5, mtime, the upstream repo's git
+commit, and whether the file was uncommitted there. The 7-day "freshness"
+check only means "re-read recently," not "new data released"; refresh by
+re-running the upstream script, then `fetch.R --refresh`. The `native_*`
+series (from `blogs_2026_09_deportations_any_native_benefit`) are the first
+users.
 
 **One manual step the registry can't do for you**: add the new series to
 `src/data/registry.ts`'s static `SERIES_DATA` import map. Remotion's
@@ -656,6 +677,41 @@ three added alongside this feature (`private_change`/FRED `USPRIV`,
 `CES9093161101`) were themselves sourced by checking
 `BLS-CPS-Jobs-Numbers/14_tiktok_verticals.R` for the canonical series IDs
 already in use there, not guessed.
+
+## 13b. Same-month year comparisons (`YearCompareVideo`)
+
+For **not seasonally adjusted** series, where the only honest comparison is
+a month against the same month in another year (a continuous NSA line reads
+the seasonal cycle as news). x is Jan-Dec, one line per year, drawn one
+after another; axis above the plot (months are time). Built for
+`specs/native-workers/*-epop-2024-vs-2026.json`.
+
+```jsonc
+{
+  "id": "native-prime-epop-2024-vs-2026",
+  "type": "year-compare",                 // switches make.sh/Root.tsx/the validator
+  "theme": "butter_on_espresso",
+  "series": [{ "ref": "native_prime_epop_nsa" }],   // exactly one monthly series
+  "chrome": { "title": "Native-Born", "subtitle": "Employment rate, ages 25–54, unadjusted" },
+  "years": [2024, 2026],                  // 2-3; last is "now" (accent color)
+  "displayDecimals": 1,
+  "drawSeconds": 2.5, "gapSeconds": 0.6, "holdSeconds": 6.0
+}
+```
+
+The **comparison month resolves at render time**: the last month the final
+year has data for. Each year's value there is labeled in one block under
+the lines (highest value on top), joined by a dashed connector, so next
+month's data moves the callouts forward with no spec edit. A two-line
+title (`\n`) collides with the subtitle here (no `topOffset` correction like
+LineVideo's) -- keep titles to one line.
+
+**3+ line `LineVideo` specs**: the third line gets `palette.seriesAlt`
+(2-line specs unchanged), and `seriesLabelMode: "endValue"` switches to one
+stacked label block ordered by end value. `endValueStack` places it:
+`"above"` (default) / `"below"` the endpoints, or `"top"` / `"bottom"`
+pinned to the plot edge, still right-aligned at the endpoints. Pick
+whichever side is empty, by eye (the native-workers wage specs use `"top"`).
 
 ## 13. Themes (`src/themes/`)
 

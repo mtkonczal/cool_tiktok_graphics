@@ -1,0 +1,24 @@
+{
+  "id": "native-nominal-wage-growth",
+  "theme": "butter_on_espresso",
+  "series": [
+    { "ref": "native_wage_nominal_yoy_p50", "label": "Median" },
+    { "ref": "native_wage_nominal_yoy_p10", "label": "10th pctile" },
+    { "ref": "native_wage_nominal_yoy_p20", "label": "20th pctile" }
+  ],
+  "chrome": {
+    "title": "Wage Growth",
+    "subtitle": "Native-born hourly wages, year over year"
+  },
+  "window": ["2023-01-01", "latest"],
+  "displayDecimals": 1,
+  "seriesLabelMode": "endValue",
+  "endValueStack": "top",
+  "annotations": [
+    { "kind": "vline", "at": "2025-01-01", "label": "Trump takes office" }
+  ],
+  "shots": [
+    { "kind": "draw", "seconds": 4.0 },
+    { "kind": "hold", "seconds": 6.0 }
+  ]
+}

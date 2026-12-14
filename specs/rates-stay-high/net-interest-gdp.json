@@ -1,0 +1,42 @@
+{
+  "id": "net-interest-gdp",
+  "theme": "butter_on_espresso",
+  "chrome": {
+    "title": "Interest on the debt",
+    "subtitle": "Federal net interest, % of GDP, fiscal years"
+  },
+  "series": [
+    {
+      "ref": "net_interest_gdp"
+    }
+  ],
+  "window": [
+    "1980-01-01",
+    "latest"
+  ],
+  "displayDecimals": 1,
+  "waypoints": [
+    "1991-01-01",
+    "latest"
+  ],
+  "waypointAnchor": "point",
+  "annotations": [
+    {
+      "kind": "hline",
+      "value": "value:1991-01-01",
+      "label": "1991 peak",
+      "labelAt": "2006-01-01",
+      "from": "draw"
+    }
+  ],
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 3.5
+    },
+    {
+      "kind": "hold",
+      "seconds": 6.5
+    }
+  ]
+}

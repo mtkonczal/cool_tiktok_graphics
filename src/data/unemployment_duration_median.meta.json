@@ -1,0 +1,12 @@
+{
+  "name": "unemployment_duration_median",
+  "source": "fred",
+  "fetched_at": "2026-09-04T23:28:37Z",
+  "units": "weeks",
+  "decimals": 1,
+  "row_count": 710,
+  "first_date": "1967-07-01",
+  "last_date": "2026-08-01",
+  "last_value": 11.4,
+  "fred_id": "UEMPMED"
+}

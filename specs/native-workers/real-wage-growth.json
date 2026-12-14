@@ -1,0 +1,28 @@
+{
+  "id": "native-real-wage-growth",
+  "theme": "butter_on_espresso",
+  "series": [
+    { "ref": "native_wage_real_yoy_p50", "label": "Median" },
+    { "ref": "native_wage_real_yoy_p10", "label": "10th pctile" },
+    { "ref": "native_wage_real_yoy_p20", "label": "20th pctile" }
+  ],
+  "chrome": {
+    "title": "Real Wage Growth",
+    "subtitle": "Native-born hourly wages, after inflation, y/y"
+  },
+  "window": ["2019-06-01", "latest"],
+  "displayDecimals": 1,
+  "seriesLabelMode": "endValue",
+  "endValueStack": "top",
+  "endValueFromShot": "hold",
+  "annotations": [
+    { "kind": "vline", "at": "2025-01-01", "label": "Trump takes office" },
+    { "kind": "band", "window": ["2020-04-01", "2021-03-01"], "label": "Composition effect", "from": "hold-2" }
+  ],
+  "shots": [
+    { "kind": "draw", "seconds": 4.0, "window": ["2023-01-01", "latest"] },
+    { "kind": "hold", "seconds": 5.0 },
+    { "kind": "zoom", "seconds": 3.0, "window": ["2019-06-01", "latest"] },
+    { "kind": "hold", "seconds": 7.0 }
+  ]
+}

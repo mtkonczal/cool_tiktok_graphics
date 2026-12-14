@@ -1,0 +1,13 @@
+{
+  "name": "net_interest_gdp",
+  "source": "fred",
+  "fetched_at": "2026-09-26T21:03:49Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 86,
+  "first_date": "1940-01-01",
+  "last_date": "2025-01-01",
+  "last_value": 3.1534,
+  "fred_id": "FYOIGDA188S",
+  "frequency": "annual"
+}

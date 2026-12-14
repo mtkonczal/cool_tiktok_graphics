@@ -1,0 +1,18 @@
+{
+  "id": "jobs-day-unemployment-duration",
+  "theme": "butter_on_espresso",
+  "series": [
+    { "ref": "unemployment_duration_mean", "label": "Average" },
+    { "ref": "unemployment_duration_median", "label": "Median" }
+  ],
+  "chrome": {
+    "title": "Unemployment Duration",
+    "subtitle": "Duration of unemployment, in weeks."
+  },
+  "window": ["2024-01-01", "latest"],
+  "seriesLabelMode": "endValue",
+  "shots": [
+    { "kind": "draw", "seconds": 3.0 },
+    { "kind": "hold", "seconds": 6.0 }
+  ]
+}

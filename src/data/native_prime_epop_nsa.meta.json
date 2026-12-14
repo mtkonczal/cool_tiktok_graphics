@@ -1,0 +1,17 @@
+{
+  "name": "native_prime_epop_nsa",
+  "source": "csv",
+  "fetched_at": "2026-10-07T15:01:54Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 104,
+  "first_date": "2018-01-01",
+  "last_date": "2026-08-01",
+  "last_value": 80.5117,
+  "csv": "../blogs_2026_09_deportations_any_native_benefit/data/fig2_prime_epop_native_official.csv",
+  "csv_md5": "21ab54844b673a4395da86fb55ef1fd2",
+  "csv_mtime": "2026-09-23T07:13:35Z",
+  "csv_repo_commit": "8756ecc",
+  "csv_uncommitted": false,
+  "expr": "100 * prime_epop_nat"
+}

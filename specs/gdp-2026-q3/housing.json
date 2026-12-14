@@ -1,0 +1,90 @@
+{
+  "id": "housing",
+  "type": "timed-line",
+  "theme": "butter_on_espresso",
+  "window": [
+    116.89,
+    138.06
+  ],
+  "chrome": {
+    "title": "Housing investment",
+    "subtitle": "Real residential investment",
+    "subtitle2": "Index, Q1 2021 = 100"
+  },
+  "freq": "quarterly",
+  "range": [
+    "2020-03-01",
+    "latest"
+  ],
+  "index": {
+    "base": "2021-03-01"
+  },
+  "y": {
+    "domain": [
+      74,
+      102
+    ],
+    "ticks": [
+      80,
+      90,
+      100
+    ],
+    "decimals": 1,
+    "unit": "index"
+  },
+  "series": [
+    {
+      "ref": "real_residential_investment",
+      "label": "Residential investment",
+      "color": "series",
+      "draw": [
+        117.6,
+        122.7
+      ],
+      "end": {
+        "at": 122.8,
+        "position": "below",
+        "lines": [
+          "{v}",
+          "{chg}% from Q1 2021"
+        ]
+      }
+    }
+  ],
+  "hlines": [
+    {
+      "value": 100,
+      "label": "",
+      "at": 118.3,
+      "color": "dim",
+      "labelAt": "right"
+    }
+  ],
+  "flags": [
+    {
+      "series": 0,
+      "find": "max",
+      "at": 118.4,
+      "lines": [
+        "Peak"
+      ],
+      "position": "above",
+      "color": "accent"
+    }
+  ],
+  "notes": [
+    {
+      "lines": [
+        "Q3: {s}%",
+        "annualized"
+      ],
+      "at": 122.8,
+      "x": 898,
+      "y": 900,
+      "anchor": "end",
+      "color": "accent",
+      "pill": true,
+      "ref": "real_residential_investment_saar"
+    }
+  ]
+}

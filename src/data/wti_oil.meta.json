@@ -1,0 +1,13 @@
+{
+  "name": "wti_oil",
+  "source": "fred",
+  "fetched_at": "2026-09-21T00:44:28Z",
+  "units": "dollars",
+  "decimals": 2,
+  "row_count": 10619,
+  "first_date": "1986-01-02",
+  "last_date": "2026-09-15",
+  "last_value": 107.02,
+  "fred_id": "DCOILWTICO",
+  "frequency": "daily"
+}

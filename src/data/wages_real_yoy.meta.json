@@ -1,0 +1,18 @@
+{
+  "name": "wages_real_yoy",
+  "source": "csv",
+  "fetched_at": "2026-10-30T05:50:03Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 813,
+  "first_date": "1959-01-01",
+  "last_date": "2026-09-01",
+  "last_value": 0.4638,
+  "csv": "../BEA-PCE-Inflation-Analysis/data/gdp_pce_20261029T214305Z/monthly_chart_data.csv",
+  "csv_md5": "27ff1b35718558dda69033fff1ca2626",
+  "csv_mtime": "2026-10-29T21:44:27Z",
+  "csv_repo_commit": "92cdd86",
+  "csv_uncommitted": true,
+  "filter": "TableId == 'T20600' & LineNo == 3",
+  "expr": "100 * ((Value / p) / dplyr::lag(Value / p, 12) - 1)"
+}

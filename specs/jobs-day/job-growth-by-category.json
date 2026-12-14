@@ -3,10 +3,10 @@
   "type": "category-bar",
   "theme": "butter_on_espresso",
   "categories": [
-    { "ref": "payrolls_change", "label": "All jobs" },
-    { "ref": "private_change", "label": "Private sector" },
-    { "ref": "leisure_change", "label": "Leisure & hospitality" },
-    { "ref": "local_gov_education_change", "label": "Local gov't education" }
+    { "ref": "leisure_change", "label": "Leisure & hospitality", "at": "latest" },
+    { "ref": "leisure_change", "label": "Prior month", "at": "-1m" },
+    { "ref": "state_gov_change", "label": "State government", "at": "latest" },
+    { "ref": "state_gov_change", "label": "Prior month", "at": "-1m" }
   ],
   "revealSeconds": 3.0,
   "holdSeconds": 6.0

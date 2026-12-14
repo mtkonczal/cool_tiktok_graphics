@@ -1,0 +1,18 @@
+{
+  "name": "native_women_prime_epop_nsa",
+  "source": "csv",
+  "fetched_at": "2026-10-07T15:01:54Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 44,
+  "first_date": "2023-01-01",
+  "last_date": "2026-08-01",
+  "last_value": 76.7715,
+  "csv": "../blogs_2026_09_deportations_any_native_benefit/output/h3_native_prime_epop_by_sex_monthly.csv",
+  "csv_md5": "f64d8cdb2a61638ea0bb80fcb58e091d",
+  "csv_mtime": "2026-09-23T01:55:37Z",
+  "csv_repo_commit": "8756ecc",
+  "csv_uncommitted": false,
+  "filter": "sex == 'Women'",
+  "expr": "100 * epop"
+}

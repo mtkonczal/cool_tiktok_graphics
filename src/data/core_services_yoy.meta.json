@@ -1,0 +1,15 @@
+{
+  "name": "core_services_yoy",
+  "source": "derived",
+  "fetched_at": "2026-10-14T16:11:33Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 837,
+  "first_date": "1957-01-01",
+  "last_date": "2026-09-01",
+  "last_value": 3.15,
+  "fred_inputs": {
+    "c": "CUUR0000SASLE"
+  },
+  "expr": "100 * (c / dplyr::lag(c, 12) - 1)"
+}

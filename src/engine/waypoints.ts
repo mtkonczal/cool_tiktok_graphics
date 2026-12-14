@@ -43,6 +43,7 @@ export type Waypoint = {
 export type WaypointToken = "min" | "max" | "latest" | string;
 
 const RELATIVE_RE = /^([+-]\d+)m$/;
+const LAST_ABOVE_RE = /^lastAbove:(\d{4}-\d{2}-\d{2})$/;
 
 export function resolveIndex(data: DataRow[], token: WaypointToken, window?: { i0: number; i1: number }): number {
   if (token === "latest") {
@@ -66,6 +67,22 @@ export function resolveIndex(data: DataRow[], token: WaypointToken, window?: { i
     }
     if (best === -1) throw new Error(`resolveIndex: no data for "${token}" in the given window`);
     return best;
+  }
+  // "lastAbove:YYYY-MM-DD": the most recent row BEFORE that date whose
+  // value is at or above the latest value -- i.e. "the highest since ___"
+  // point, self-correcting as new data arrives. The cutoff date keeps the
+  // current run itself out of the search (a daily series' previous trading
+  // day is usually within a few bp of today and would otherwise win).
+  const above = LAST_ABOVE_RE.exec(token);
+  if (above) {
+    const latestIdx = resolveIndex(data, "latest", window);
+    const latestVal = data[latestIdx].value as number;
+    const lo = window?.i0 ?? 0;
+    for (let i = latestIdx - 1; i >= lo; i--) {
+      const v = data[i].value;
+      if (data[i].date < above[1] && v !== null && v >= latestVal) return i;
+    }
+    throw new Error(`resolveIndex: nothing at or above the latest value (${latestVal}) before ${above[1]} for "${token}"`);
   }
   const rel = RELATIVE_RE.exec(token);
   if (rel) {
@@ -110,10 +127,13 @@ export function makeWaypoints(
     const calloutYValue =
       anchor === "point" ? val + (domainTop - val) * 0.4 : calloutBase.max + calloutBase.pad * 0.28;
     const calloutYDate = anchor === "point" ? calloutYValue + calloutBase.pad * 0.6 : calloutBase.max + calloutBase.pad * 0.88;
+    // Annual rows (net_interest_gdp's fiscal years, dated Jan 1) label as
+    // the bare year -- "Jan 1991" would read as a month that isn't there.
+    const annual = data.length > 1 && data[1].date.slice(0, 4) !== data[0].date.slice(0, 4) && data[1].date.slice(5) === data[0].date.slice(5);
     return {
       idx,
       val,
-      dateLabel: `${MONTH_NAMES[md.month - 1]} ${md.year}`,
+      dateLabel: annual ? `${md.year}` : `${MONTH_NAMES[md.month - 1]} ${md.year}`,
       valueLabel: fmt(unit, val, decimals),
       // Callout offsets stay in DATA space (not pixels) so the zoom-out
       // composition can interpolate calloutBase and have the labels travel

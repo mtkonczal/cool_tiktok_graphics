@@ -1,0 +1,18 @@
+{
+  "id": "nobel-unrate-2000-2019",
+  "theme": "butter_on_espresso",
+  "series": [{ "ref": "unrate" }],
+  "chrome": {
+    "title": "Unemployment rate",
+    "subtitle": "Share of the labor force, 2000–2019"
+  },
+  "window": ["2000-01-01", "2019-12-01"],
+  "waypoints": ["max", "latest"],
+  "waypointAnchor": "point",
+  "displayDecimals": 1,
+  "annotations": ["recessions"],
+  "shots": [
+    { "kind": "draw", "seconds": 4.0 },
+    { "kind": "hold", "seconds": 6 }
+  ]
+}

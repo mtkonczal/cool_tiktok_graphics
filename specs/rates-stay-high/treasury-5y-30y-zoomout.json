@@ -1,0 +1,88 @@
+{
+  "id": "treasury-5y-30y-zoomout",
+  "chrome": {
+    "title": "Treasury yields",
+    "subtitle": "5-year and 30-year, daily, %"
+  },
+  "series": [
+    {
+      "ref": "treasury_5y",
+      "label": "5-year"
+    },
+    {
+      "ref": "treasury_30y",
+      "label": "30-year"
+    }
+  ],
+  "window": [
+    "2000-01-03",
+    "latest"
+  ],
+  "seriesLabelMode": "endValue",
+  "displayDecimals": 2,
+  "endValueFromShot": "hold",
+  "zoomStroke": {
+    "series": 4
+  },
+  "annotations": [
+    {
+      "kind": "hline",
+      "value": "value:latest",
+      "seriesIndex": 0,
+      "label": "",
+      "labelAt": "2000-01-03",
+      "from": "zoom"
+    },
+    {
+      "kind": "hline",
+      "value": "value:latest",
+      "seriesIndex": 1,
+      "label": "",
+      "labelAt": "2000-01-03",
+      "from": "zoom"
+    },
+    {
+      "kind": "point",
+      "at": "lastAbove:2026-01-01",
+      "seriesIndex": 0,
+      "label": "{date}",
+      "from": "zoom",
+      "align": "start"
+    },
+    {
+      "kind": "point",
+      "at": "lastAbove:2026-01-01",
+      "seriesIndex": 1,
+      "label": "{date}",
+      "from": "zoom",
+      "align": "start"
+    }
+  ],
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 1.5,
+      "window": [
+        "2026-01-02",
+        "latest"
+      ]
+    },
+    {
+      "kind": "hold",
+      "seconds": 0.5
+    },
+    {
+      "kind": "zoom",
+      "seconds": 2.0,
+      "window": [
+        "2000-01-03",
+        "latest"
+      ]
+    },
+    {
+      "kind": "hold",
+      "seconds": 6.0
+    }
+  ],
+  "theme": "butter_on_espresso"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "nobel-cpi-yoy-2017-now",
+  "theme": "butter_on_espresso",
+  "series": [
+    {
+      "ref": "cpi_yoy"
+    }
+  ],
+  "chrome": {
+    "title": "CPI inflation",
+    "subtitle": "All items, change from a year earlier"
+  },
+  "window": [
+    "2017-01-01",
+    "latest"
+  ],
+  "waypoints": [
+    "max",
+    "latest"
+  ],
+  "waypointAnchor": "point",
+  "displayDecimals": 1,
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 3.5
+    },
+    {
+      "kind": "hold",
+      "seconds": 6
+    }
+  ]
+}

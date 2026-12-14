@@ -1,0 +1,15 @@
+{
+  "name": "pce_6m_annualized",
+  "source": "derived",
+  "fetched_at": "2026-09-21T17:16:04Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 811,
+  "first_date": "1959-01-01",
+  "last_date": "2026-07-01",
+  "last_value": 4.13,
+  "fred_inputs": {
+    "v": "PCEPI"
+  },
+  "expr": "100 * ((v / dplyr::lag(v, 6))^2 - 1)"
+}

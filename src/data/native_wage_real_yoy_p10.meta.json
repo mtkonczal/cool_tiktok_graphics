@@ -1,0 +1,18 @@
+{
+  "name": "native_wage_real_yoy_p10",
+  "source": "csv",
+  "fetched_at": "2026-10-07T15:01:55Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 87,
+  "first_date": "2019-06-01",
+  "last_date": "2026-08-01",
+  "last_value": -0.9517,
+  "csv": "../blogs_2026_09_deportations_any_native_benefit/output/h6_native_real_wage_percentiles_monthly.csv",
+  "csv_md5": "49c6d508316b1af1486cef4a63ae6615",
+  "csv_mtime": "2026-09-25T12:57:45Z",
+  "csv_repo_commit": "8756ecc",
+  "csv_uncommitted": true,
+  "filter": "window == 6 & pctile == 'p10'",
+  "expr": "100 * yoy"
+}

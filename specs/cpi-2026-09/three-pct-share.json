@@ -1,0 +1,32 @@
+{
+  "id": "cpi-2026-09-three-pct-share",
+  "theme": "butter_on_espresso",
+  "series": [
+    {
+      "ref": "three_pct_share"
+    }
+  ],
+  "chrome": {
+    "title": "Prices Rising 3%+",
+    "subtitle": "Share of 140 CPI items, monthly change annualized"
+  },
+  "window": [
+    "2024-01-01",
+    "latest"
+  ],
+  "waypoints": [
+    "latest"
+  ],
+  "waypointAnchor": "point",
+  "displayDecimals": 0,
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 3.0
+    },
+    {
+      "kind": "hold",
+      "seconds": 4.6
+    }
+  ]
+}

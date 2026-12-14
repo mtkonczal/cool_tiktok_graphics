@@ -1,0 +1,15 @@
+{
+  "name": "state_gov_change",
+  "source": "derived",
+  "fetched_at": "2026-09-04T19:44:50Z",
+  "units": "count",
+  "decimals": 0,
+  "row_count": 860,
+  "first_date": "1955-01-01",
+  "last_date": "2026-08-01",
+  "last_value": -10,
+  "fred_inputs": {
+    "v": "CES9092000001"
+  },
+  "expr": "v - dplyr::lag(v, 1)"
+}

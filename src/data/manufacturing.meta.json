@@ -1,13 +1,13 @@
 {
   "name": "manufacturing",
   "source": "bls",
-  "fetched_at": "2026-09-02T14:14:05Z",
+  "fetched_at": "2026-09-04T23:15:15Z",
   "units": "thousands",
   "decimals": 1,
-  "row_count": 439,
+  "row_count": 440,
   "first_date": "1990-01-01",
-  "last_date": "2026-07-01",
-  "last_value": 12611,
+  "last_date": "2026-08-01",
+  "last_value": 12638,
   "bls_ids": [
     "CES3000000001"
   ]

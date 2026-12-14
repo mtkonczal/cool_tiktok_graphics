@@ -1,13 +1,13 @@
 {
   "name": "men_change",
   "source": "bls",
-  "fetched_at": "2026-09-02T14:13:07Z",
+  "fetched_at": "2026-09-04T23:15:48Z",
   "units": "count",
   "decimals": 0,
-  "row_count": 199,
+  "row_count": 200,
   "first_date": "2010-01-01",
-  "last_date": "2026-07-01",
-  "last_value": 9,
+  "last_date": "2026-08-01",
+  "last_value": 4,
   "bls_ids": [
     "CES0000000001",
     "CES0000000010"

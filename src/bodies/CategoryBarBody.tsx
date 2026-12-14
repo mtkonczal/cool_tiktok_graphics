@@ -14,6 +14,10 @@ import { ThemeType } from "../themes/types";
 export type CategoryBar = {
   label: string;
   value: number;
+  /** Preformatted value text; default is the original jobs "+NNk". */
+  valueLabel?: string;
+  /** Bar color override; default series (>= 0) / accent (< 0). */
+  fill?: string;
 };
 
 export const CategoryBarBody: React.FC<{
@@ -50,8 +54,6 @@ export const CategoryBarBody: React.FC<{
 
   return (
     <>
-      <line x1={zeroX} y1={PLOT.top - 10} x2={zeroX} y2={PLOT.bottom + 10} stroke={palette.dim} strokeWidth={STROKE.tick} />
-
       {categories.map((c, ci) => {
         const revealed = ci < Math.floor(revealProgress);
         const animating = ci === Math.floor(revealProgress);
@@ -66,9 +68,9 @@ export const CategoryBarBody: React.FC<{
         const currentX = zeroX + (targetX - zeroX) * localProgress;
         const left = Math.min(zeroX, currentX);
         const width = Math.abs(currentX - zeroX);
-        const fill = c.value >= 0 ? palette.series : palette.accent;
+        const fill = c.fill ?? (c.value >= 0 ? palette.series : palette.accent);
 
-        const valueLabel = `${c.value >= 0 ? "+" : ""}${c.value}k`;
+        const valueLabel = c.valueLabel ?? `${c.value >= 0 ? "+" : ""}${c.value}k`;
         const labelPastTip = c.value >= 0 ? currentX + 18 : currentX - 18;
         const labelAnchor = c.value >= 0 ? "start" : "end";
 
@@ -84,6 +86,22 @@ export const CategoryBarBody: React.FC<{
             >
               {c.label}
             </text>
+            {/* Per-row zero tick, not one continuous spine -- a full-height
+                line at zeroX would cross straight through whichever row's
+                label happens to be long enough to reach it (a real bug: a
+                mixed-sign category set can push zeroX close enough to
+                PLOT.left that a label like "Leisure & hospitality" gets cut
+                through mid-word). Confined to just this row's bar height, it
+                can never intrude into label text regardless of how the
+                domain padding shakes out for a given month's sign mix. */}
+            <line
+              x1={zeroX}
+              y1={barTop - 10}
+              x2={zeroX}
+              y2={barTop + barH + 10}
+              stroke={palette.dim}
+              strokeWidth={STROKE.tick}
+            />
             <rect x={left} y={barTop} width={width} height={barH} fill={fill} rx={3} />
             {localProgress > 0.85 && (
               <text

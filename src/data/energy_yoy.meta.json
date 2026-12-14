@@ -1,0 +1,15 @@
+{
+  "name": "energy_yoy",
+  "source": "derived",
+  "fetched_at": "2026-10-14T16:11:30Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 837,
+  "first_date": "1957-01-01",
+  "last_date": "2026-09-01",
+  "last_value": 20.45,
+  "fred_inputs": {
+    "c": "CPIENGNS"
+  },
+  "expr": "100 * (c / dplyr::lag(c, 12) - 1)"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "real_ahe_yoy",
+  "source": "derived",
+  "fetched_at": "2026-10-14T16:11:34Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 957,
+  "first_date": "1947-01-01",
+  "last_date": "2026-09-01",
+  "last_value": -0.67,
+  "fred_inputs": {
+    "w": "CES0500000003",
+    "p": "CPIAUCSL"
+  },
+  "expr": "100 * ((w / p) / dplyr::lag(w / p, 12) - 1)"
+}

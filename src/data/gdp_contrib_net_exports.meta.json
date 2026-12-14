@@ -1,0 +1,19 @@
+{
+  "name": "gdp_contrib_net_exports",
+  "source": "csv",
+  "fetched_at": "2026-10-30T03:21:32Z",
+  "units": "pp",
+  "decimals": 2,
+  "row_count": 318,
+  "first_date": "1947-06-01",
+  "last_date": "2026-09-01",
+  "last_value": -3.32,
+  "csv": "../BEA-PCE-Inflation-Analysis/data/gdp_pce_20261029T214305Z/quarterly_chart_data.csv",
+  "csv_md5": "8a6e6ab30de9ace53cc2b70d163c7d32",
+  "csv_mtime": "2026-10-29T21:44:27Z",
+  "csv_repo_commit": "92cdd86",
+  "csv_uncommitted": true,
+  "filter": "TableId == 'T10102' & LineNo == 15",
+  "expr": "Value",
+  "frequency": "quarterly"
+}

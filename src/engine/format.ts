@@ -3,7 +3,7 @@
 // change how a percent or a thousands-of-persons count reads on screen,
 // instead of a "%" baked into makeWaypoints and a "/1000 + M" baked into
 // TwoLineChartBody's axis code.
-export type Unit = "percent" | "pp" | "ratio" | "thousands" | "dollars" | "index" | "count";
+export type Unit = "percent" | "pp" | "ratio" | "thousands" | "dollars" | "index" | "count" | "weeks";
 
 // Full label: what a waypoint callout or an annotation shows -- always
 // includes the unit, since it stands alone on the frame.
@@ -25,6 +25,8 @@ export function fmt(unit: Unit, value: number, decimals: number): string {
       return value.toFixed(decimals);
     case "count":
       return value.toLocaleString("en-US", { maximumFractionDigits: decimals });
+    case "weeks":
+      return value.toFixed(decimals);
   }
 }
 
@@ -46,5 +48,7 @@ export function fmtAxis(unit: Unit, value: number): string {
       return `$${value.toLocaleString("en-US")}`;
     case "count":
       return value.toLocaleString("en-US");
+    case "weeks":
+      return `${value}`;
   }
 }

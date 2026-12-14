@@ -1,0 +1,33 @@
+{
+  "id": "cpi-2026-09-headline-yoy",
+  "theme": "butter_on_espresso",
+  "series": [
+    {
+      "ref": "cpi_yoy"
+    }
+  ],
+  "chrome": {
+    "title": "Inflation",
+    "subtitle": "Consumer prices, change from a year earlier"
+  },
+  "window": [
+    "2025-01-01",
+    "latest"
+  ],
+  "waypoints": [
+    "2026-02-01",
+    "latest"
+  ],
+  "waypointAnchor": "max",
+  "displayDecimals": 1,
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 2.5
+    },
+    {
+      "kind": "hold",
+      "seconds": 9.2
+    }
+  ]
+}

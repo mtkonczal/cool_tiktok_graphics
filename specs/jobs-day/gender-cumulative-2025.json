@@ -1,0 +1,15 @@
+{
+  "id": "jobs-day-gender-cumulative-2025",
+  "theme": "butter_on_espresso",
+  "series": [{ "ref": "women_cumulative_2025" }, { "ref": "men_cumulative_2025" }],
+  "chrome": {
+    "title": "Job Growth by Gender",
+    "subtitle": "Cumulative jobs since Dec. 2024, thousands."
+  },
+  "window": ["2024-12-01", "latest"],
+  "seriesLabelMode": "endValue",
+  "shots": [
+    { "kind": "draw", "seconds": 4.0 },
+    { "kind": "hold", "seconds": 6.0 }
+  ]
+}

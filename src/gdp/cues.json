@@ -1,0 +1,131 @@
+{
+ "intro": {
+  "cut": 0.14,
+  "text": "we just got a bunch",
+  "src": 96.04
+ },
+ "growth_open": {
+  "cut": 14.64,
+  "text": "First, growth is strong.",
+  "src": 198.06
+ },
+ "gdp_3_4": null,
+ "gdp_2_1": null,
+ "after_inflation": {
+  "cut": 21.48,
+  "text": "That's after inflation",
+  "src": 204.9
+ },
+ "ai_question": {
+  "cut": 26.06,
+  "text": "Now, was this all AI?",
+  "src": 209.48
+ },
+ "consumer_spending": {
+  "cut": 28.42,
+  "text": "Consumer spending actually rebounded",
+  "src": 211.84
+ },
+ "early_slowdown": {
+  "cut": 29.94,
+  "text": "from its early year slowdown,",
+  "src": 213.36
+ },
+ "grew_3_8": null,
+ "alot_spending": {
+  "cut": 35.74,
+  "text": "That's a lot of spending",
+  "src": 219.16
+ },
+ "investment_ai": {
+  "cut": 37.94,
+  "text": "But it also is investment,",
+  "src": 221.36
+ },
+ "computers_software": {
+  "cut": 41.02,
+  "text": "Computers and software added",
+  "src": 224.44
+ },
+ "trade_heads": {
+  "cut": 44.7,
+  "text": "but the trade heads",
+  "src": 228.12
+ },
+ "boring_aside": {
+  "cut": 55.5,
+  "text": "leave a comment if you",
+  "src": 451.26
+ },
+ "pfd": {
+  "cut": 59.64,
+  "text": "the private final demand",
+  "src": 240.78
+ },
+ "gdp_line_up": {
+  "cut": 62.56,
+  "text": "The GDP line is going up.",
+  "src": 243.7
+ },
+ "why_pissed": {
+  "cut": 64.5,
+  "text": "So why is everyone pissed?",
+  "src": 245.64
+ },
+ "inflation_sep": {
+  "cut": 67.1,
+  "text": "We also got September",
+  "src": 248.58
+ },
+ "real_wages": {
+  "cut": 98.68,
+  "text": "Also, real wages are falling.",
+  "src": 281.02
+ },
+ "savings_rate": {
+  "cut": 103.72,
+  "text": "Well, the savings rate fell",
+  "src": 286.06
+ },
+ "residual": {
+  "cut": 106.42,
+  "text": "Now, that's a residual",
+  "src": 289.3
+ },
+ "something_give": {
+  "cut": 113.88,
+  "text": "So something's going to give",
+  "src": 296.76
+ },
+ "housing": {
+  "cut": 117.01,
+  "text": "Then there's housing.",
+  "src": 353.38
+ },
+ "res_inv_3_3": {
+  "cut": 118.37,
+  "text": "Real residential investment fell",
+  "src": 354.74
+ },
+ "down_20": null,
+ "data_centers": {
+  "cut": 129.81,
+  "text": "but it sure seems like we're pouring",
+  "src": 366.18
+ },
+ "conclusion": {
+  "cut": 138.18,
+  "text": "So GDP, it's strong.",
+  "src": 374.84
+ },
+ "closing_q": {
+  "cut": 160.82,
+  "text": "But why are you pissed?",
+  "src": 397.48
+ },
+ "end": {
+  "cut": 162.52,
+  "text": "Let me know in the comments.",
+  "src": 399.18
+ }
+}

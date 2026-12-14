@@ -1,0 +1,19 @@
+{
+  "id": "gdp-bars",
+  "type": "gdp-bars",
+  "theme": "butter_on_espresso",
+  "window": [
+    14.64,
+    55.38
+  ],
+  "quarters": 8,
+  "stages": {
+    "draw": 14.75,
+    "drawSeconds": 2.2,
+    "yoyAt": 19.4,
+    "yoyUntil": 25.9,
+    "consumption": 35.74,
+    "investment": 37.94,
+    "trade": 46.9
+  }
+}

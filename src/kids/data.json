@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "source": "Federal Reserve Survey of Consumer Finances; Mike Konczal calculations",
+    "source_repository": "/Users/mtkonczal/Documents/GitHub/blogs_2026_10_three_kids_SCF",
+    "source_head": "5b35e56db1a040a05019e6cc47e0ff44dc68b63d",
+    "source_md5": {
+      "blog_post_text.md": "b3c67e6c65ae667ca415951384f71558",
+      "R/22_post_kids_graphics.R": "99b1b8aeb3deaf311e94366304fb4373",
+      "output/kids_main.rds": "9486285877f17ae26a4e234c7c6cfcbd",
+      "output/kids_bin_ci.rds": "1768c8b90d3cf41de68e7d1607047a2f",
+      "output/kids_period_change.rds": "ca9c1653d0ccfe10c661d7c774af02ff",
+      "graphics/post_numbers.csv": "6f6684b18b49e42c11473f13425f18d0",
+      "graphics/first_chart_data.csv": "13d4c672c400c10f3376f619ec7a61a7"
+    },
+    "population": "Economic families; reference person aged 45-64",
+    "outcome": "KIDS + max(X5910, 0), >= 3; an imperfect family child count, not births",
+    "ranking": "Usual family income within year, implicate and 5-year age band; 1989/1992 use actual income",
+    "recent_waves": [2013, 2016, 2019, 2022, 2025],
+    "early_waves": [1989, 1992, 1995, 1998],
+    "weighting": "Equal total weight per wave; first chart: implicate-averaged ratios; history: pooled ratios, matching R/22 exactly",
+    "intervals": "Pointwise 95% normal intervals: Fed replicate weights plus multiple-imputation variance; recent chart only",
+    "x_spacing": "12 equally spaced ordered categories; bins cover unequal percentile ranges",
+    "data_checked_against": "Current post_numbers.csv, first_chart_data.csv and production RDS files"
+  },
+  "bins": [
+    {
+      "bin": "P0-10",
+      "label": "0-10",
+      "recent": 36.0084194211144,
+      "se": 1.50997588064675,
+      "lower": 33.0488666950468,
+      "upper": 38.9679721471821,
+      "early": 54.9183793034101,
+      "historicalRecent": 36.0082929506083
+    },
+    {
+      "bin": "P10-20",
+      "label": "10-20",
+      "recent": 40.5759378199557,
+      "se": 1.77440051218891,
+      "lower": 37.0981128160654,
+      "upper": 44.053762823846,
+      "early": 52.3216961474823,
+      "historicalRecent": 40.5752862654342
+    },
+    {
+      "bin": "P20-30",
+      "label": "20-30",
+      "recent": 41.7738045885803,
+      "se": 1.74180771431561,
+      "lower": 38.3598614685217,
+      "upper": 45.1877477086389,
+      "early": 52.3943312942872,
+      "historicalRecent": 41.7740506465687
+    },
+    {
+      "bin": "P30-40",
+      "label": "30-40",
+      "recent": 42.2254540946517,
+      "se": 1.94550854421258,
+      "lower": 38.412257347995,
+      "upper": 46.0386508413083,
+      "early": 52.4557181001116,
+      "historicalRecent": 42.2237128311824
+    },
+    {
+      "bin": "P40-50",
+      "label": "40-50",
+      "recent": 41.317488338741,
+      "se": 1.91629583933771,
+      "lower": 37.5615484936391,
+      "upper": 45.0734281838429,
+      "early": 52.5479995638281,
+      "historicalRecent": 41.317836255846
+    },
+    {
+      "bin": "P50-60",
+      "label": "50-60",
+      "recent": 43.2038131820311,
+      "se": 1.99178509339941,
+      "lower": 39.2999143989683,
+      "upper": 47.1077119650939,
+      "early": 50.0244979192978,
+      "historicalRecent": 43.2041498702257
+    },
+    {
+      "bin": "P60-70",
+      "label": "60-70",
+      "recent": 39.8460368477705,
+      "se": 1.81262109481398,
+      "lower": 36.2932995019351,
+      "upper": 43.3987741936059,
+      "early": 56.8834053460819,
+      "historicalRecent": 39.8459936063548
+    },
+    {
+      "bin": "P70-80",
+      "label": "70-80",
+      "recent": 40.0213314521057,
+      "se": 1.87646892252427,
+      "lower": 36.3434523639582,
+      "upper": 43.6992105402533,
+      "early": 49.7308281902923,
+      "historicalRecent": 40.021347842027
+    },
+    {
+      "bin": "P80-90",
+      "label": "80-90",
+      "recent": 37.1157498922579,
+      "se": 1.64479721162577,
+      "lower": 33.8919473574714,
+      "upper": 40.3395524270444,
+      "early": 50.1749299512362,
+      "historicalRecent": 37.1161525579894
+    },
+    {
+      "bin": "P90-95",
+      "label": "90-95",
+      "recent": 39.0849405197468,
+      "se": 2.61868704255732,
+      "lower": 33.9523139163344,
+      "upper": 44.2175671231591,
+      "early": 54.3093632634382,
+      "historicalRecent": 39.0892462886775
+    },
+    {
+      "bin": "P95-99",
+      "label": "95-99",
+      "recent": 41.1102112066111,
+      "se": 2.34503394311016,
+      "lower": 36.5139446781152,
+      "upper": 45.706477735107,
+      "early": 51.3257376149883,
+      "historicalRecent": 41.1108291847627
+    },
+    {
+      "bin": "Top 1%",
+      "label": "Top 1%",
+      "recent": 49.1298496025731,
+      "se": 3.2810620010464,
+      "lower": 42.6989680805221,
+      "upper": 55.560731124624,
+      "early": 48.5205621468759,
+      "historicalRecent": 49.1308068373084
+    }
+  ],
+  "period_tests": [
+    {
+      "period": "change",
+      "stat": "top",
+      "est": 0.619846069316331,
+      "se": 5.2577393417745,
+      "rank": "income (production)",
+      "lower": -9.68532304056169,
+      "upper": 10.9250151791944,
+      "p": 0.906153132226689
+    },
+    {
+      "period": "change",
+      "stat": "aff",
+      "est": -13.0030716804159,
+      "se": 2.83184827040179,
+      "rank": "income (production)",
+      "lower": -18.5534942904035,
+      "upper": -7.45264907042842,
+      "p": 4.39595003411192e-06
+    },
+    {
+      "period": "change",
+      "stat": "gap",
+      "est": 13.6229177497323,
+      "se": 5.8979687556895,
+      "rank": "income (production)",
+      "lower": 2.06289898858085,
+      "upper": 25.1829365108837,
+      "p": 0.0209012060601304
+    }
+  ]
+}

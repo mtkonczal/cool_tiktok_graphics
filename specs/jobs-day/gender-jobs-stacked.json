@@ -11,7 +11,7 @@
     { "ref": "women_change", "label": "Women" }
   ],
   "stacked": true,
-  "window": ["2025-12-01", "latest"],
+  "window": ["2026-01-01", "latest"],
   "revealSeconds": 4.0,
   "holdSeconds": 8.0
 }

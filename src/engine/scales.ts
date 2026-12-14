@@ -257,10 +257,27 @@ export function xAxisTicks(data: DataRow[], iLo: number, iHi: number): AxisTick[
     monthsVisible > 30
       ? yearStep(monthsVisible) * 12
       : [1, 2, 3, 6].find((s) => Math.ceil(monthsVisible / s) + 1 <= 8) ?? 6;
-  const stepIdx = Math.max(1, Math.round(stepMonths / rowMonths));
-
   const idxs: number[] = [];
-  for (let i = iHi; i >= iLo; i -= stepIdx) idxs.push(i);
+  if (rowMonths >= 1) {
+    const stepIdx = Math.max(1, Math.round(stepMonths / rowMonths));
+    for (let i = iHi; i >= iLo; i -= stepIdx) idxs.push(i);
+  } else {
+    // Sub-monthly (daily) rows: rowMonths is 0, so a row-index step is
+    // meaningless (it divided by zero and left only the endpoint tick --
+    // found by rendering treasury-10y-iran-war). Step back by calendar
+    // months from iHi's date instead, snapping each target to the last row
+    // on or before it. Same backward-from-the-endpoint rule as above.
+    const end = monthDate(data[iHi].date);
+    const day = data[iHi].date.slice(8, 10);
+    let j = iHi;
+    for (let k = 0; ; k++) {
+      const total = end.year * 12 + (end.month - 1) - k * stepMonths;
+      const target = `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}-${day}`;
+      while (j > iLo && data[j].date > target) j--;
+      if (data[j].date > target || (k > 0 && j === idxs[idxs.length - 1])) break;
+      idxs.push(j);
+    }
+  }
   idxs.reverse();
 
   const bareYear = monthsVisible > 30 && anchorMonth === 1;

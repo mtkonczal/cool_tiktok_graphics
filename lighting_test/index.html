@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home office lighting test, ranked</title>
+<style>
+  :root {
+    --bg: #ffffff; --wash: #f2f6f6; --ink: #16191d; --muted: #4e5c5e;
+    --rule: #d2dfe0; --accent: #0f5c66;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 "Jost", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; line-height: 1.2; }
+  h1 { font-size: 38px; margin: 0 0 12px; }
+  h2 { font-size: 28px; margin: 64px 0 16px; }
+  h3 { font-size: 24px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; max-width: 70ch; }
+  .lede { color: var(--muted); font-size: 18px; }
+  .setup { margin: 44px 0 0; }
+  .setup + .setup { padding-top: 36px; border-top: 1px solid var(--rule); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 14px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--wash); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .verdict { margin: 0 0 6px; }
+  ul { padding-left: 20px; max-width: 70ch; }
+  li { margin-bottom: 10px; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 8px 0 14px; }
+  th, td { padding: 6px 14px 6px 0; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+  .note { color: var(--muted); font-size: 15px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    .shots { grid-template-columns: 1fr 1fr; }
+    .shots figure:last-child { grid-column: span 2; max-width: 60%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Home office lighting test, ranked</h1>
+  <p class="lede">Six setups from <code>lighting_test.MOV</code> (3:02, iPhone, vertical). Each one has the frame where you hold up the count, a neutral frame a second or two earlier, and a full-resolution crop of your face.</p>
+
+  <h2>Best to worst</h2>
+  <p>Order: 5, 4, 3, 1, 6, 2. Setup 5 wins clearly. 4 and 3 are close. 1 has the cleanest glasses but the flattest picture. 6 and 2 trail.</p>
+
+  <section class="setup">
+    <h3>1. Setup 5</h3>
+    <div class="shots">
+      <figure><img src="config5-count.jpg" alt="Setup 5, holding up five fingers"><figcaption>Count, 2:28</figcaption></figure>
+      <figure><img src="config5-neutral.jpg" alt="Setup 5, neutral frame"><figcaption>Neutral, 2:27</figcaption></figure>
+      <figure><img src="config5-face.jpg" alt="Setup 5, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">The only setup where you stand in front of the background instead of sitting in it. The wall is about a third darker than in every other setup while your face stays as bright, so the face-to-wall ratio jumps to 2.0 (the others run 1.2 to 1.4). It's also the most even face: the shadow side is within 6% of the lit side. Costs: a shiny hotspot on top of your head, a green-white streak in the right-hand lens, and your dark cardigan melting into the dark shelves at the shoulders. You also sat a little closer to the camera here, which flatters you but makes this comparison less clean.</p>
+  </section>
+
+  <section class="setup">
+    <h3>2. Setup 4</h3>
+    <div class="shots">
+      <figure><img src="config4-count.jpg" alt="Setup 4, holding up four fingers"><figcaption>Count, 2:07</figcaption></figure>
+      <figure><img src="config4-neutral.jpg" alt="Setup 4, neutral frame"><figcaption>Neutral, 2:05</figcaption></figure>
+      <figure><img src="config4-face.jpg" alt="Setup 4, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">Brightest face of the six, warm, with decent modeling (shadow side at 83% of the lit side). The wall is as bright as in setups 1, 2 and 6, so you read as part of the bookshelf rather than in front of it. Glare: a streak across the right-hand lens and haze along the top of the left one.</p>
+  </section>
+
+  <section class="setup">
+    <h3>3. Setup 3</h3>
+    <div class="shots">
+      <figure><img src="config3-count.jpg" alt="Setup 3, holding up three fingers"><figcaption>Count, 1:12</figcaption></figure>
+      <figure><img src="config3-neutral.jpg" alt="Setup 3, neutral frame"><figcaption>Neutral, 1:10</figcaption></figure>
+      <figure><img src="config3-face.jpg" alt="Setup 3, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">Nearly a tie with 4: similar brightness and slightly better side-to-side balance. It loses on the glasses. Reflections cover the upper half of both lenses, and on a phone that's the first thing a viewer's eye goes to after your eyes.</p>
+  </section>
+
+  <section class="setup">
+    <h3>4. Setup 1</h3>
+    <div class="shots">
+      <figure><img src="config1-count.jpg" alt="Setup 1, holding up one finger"><figcaption>Count, 0:05</figcaption></figure>
+      <figure><img src="config1-neutral.jpg" alt="Setup 1, neutral frame"><figcaption>Neutral, 0:03</figcaption></figure>
+      <figure><img src="config1-face.jpg" alt="Setup 1, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">Cleanest glasses of the six, with almost no reflection in either lens. Everything else is weakest: the dimmest face, the left side of the frame falling into shadow, and a wall nearly as bright as you (ratio 1.2), which makes the whole picture gray and flat. Whatever angle the main light was at here is worth copying.</p>
+  </section>
+
+  <section class="setup">
+    <h3>5. Setup 6</h3>
+    <div class="shots">
+      <figure><img src="config6-count.jpg" alt="Setup 6, holding up six fingers"><figcaption>Count, 2:56</figcaption></figure>
+      <figure><img src="config6-neutral.jpg" alt="Setup 6, neutral frame"><figcaption>Neutral, 2:54</figcaption></figure>
+      <figure><img src="config6-face.jpg" alt="Setup 6, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">Close to 4 on brightness, but the left side of the frame drops off more (shadow side at 76% of the lit side, tied for worst) and there's haze across the top of the left lens. Nothing here beats 4.</p>
+  </section>
+
+  <section class="setup">
+    <h3>6. Setup 2</h3>
+    <div class="shots">
+      <figure><img src="config2-count.jpg" alt="Setup 2, holding up two fingers"><figcaption>Count, 0:29</figcaption></figure>
+      <figure><img src="config2-neutral.jpg" alt="Setup 2, neutral frame"><figcaption>Neutral, 0:27</figcaption></figure>
+      <figure><img src="config2-face.jpg" alt="Setup 2, face crop"><figcaption>Face, full resolution</figcaption></figure>
+    </div>
+    <p class="verdict">The most visible lens glare of the six, a milky film over both lenses that hides your eyes. Side-to-side balance is tied for worst, and the background is no darker than average.</p>
+  </section>
+
+  <h2>What to fix in setups 5 and 4</h2>
+  <p>Neither is ready as is. Setup 5 has the right idea for the room; most of what's left is about the main light's angle and the camera.</p>
+  <ul>
+    <li><strong>Glasses glare.</strong> The streak means the main light sits too close to the line between the lens and the camera. Raise it so it points down at roughly 30 to 45 degrees and move it farther to the side, so the reflection bounces toward the floor instead of into the lens. Setup 1 already avoided glare, so start from that light position and keep 5's darker room. Tilting the glasses down a few degrees (lift the arms slightly off your ears) also works. Check on the phone screen while you adjust; you can't see the reflection from your chair.</li>
+    <li><strong>Hotspot on your head (5).</strong> Spread the light: a bigger diffuser, bounce it off a wall or the ceiling, or move it back and raise the power. A matte powder or a blotting sheet before recording handles what's left.</li>
+    <li><strong>Shoulders vanishing into the shelves (5).</strong> Put a small light behind you and off to one side, aimed at the back of your shoulders and head, or turn on a lamp on the shelf for some depth. A lighter top than the charcoal cardigan also helps.</li>
+    <li><strong>Framing.</strong> Your eyes sit just below the middle of the frame and the ceiling fills the top fifth. TikTok's tab bar covers the top 160 pixels and the caption block covers the bottom 480, so the usable picture is the middle. Tilt the phone down until the ceiling line leaves the frame; that also moves your eyes up to around 35 to 40% of the way down, where they belong.</li>
+    <li><strong>Camera settings.</strong> Lock exposure and white balance (press and hold on your face in the Camera app) so the phone doesn't quietly undo your lighting changes. The file is Dolby Vision HDR (HLG). TikTok's handling of HDR uploads is inconsistent, so consider turning off Settings &gt; Camera &gt; Record Video &gt; HDR Video to get a predictable picture.</li>
+  </ul>
+
+  <h2>Measurements</h2>
+  <p>Median brightness (0 to 255) from the neutral frames. "Face" is skin below the forehead. "Wall" is the blue wall above the shelves. "Shadow ÷ lit" compares the left and right halves of the face across the cheeks; 1.00 is perfectly even.</p>
+  <table>
+    <thead><tr><th>Setup</th><th>Face</th><th>Wall</th><th>Face ÷ wall</th><th>Shadow ÷ lit</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>152</td><td>126</td><td>1.21</td><td>0.79</td></tr>
+      <tr><td>2</td><td>156</td><td>120</td><td>1.30</td><td>0.76</td></tr>
+      <tr><td>3</td><td>166</td><td>127</td><td>1.31</td><td>0.85</td></tr>
+      <tr><td>4</td><td>169</td><td>119</td><td>1.42</td><td>0.83</td></tr>
+      <tr><td>5</td><td>160</td><td>81</td><td>1.97</td><td>0.94</td></tr>
+      <tr><td>6</td><td>164</td><td>119</td><td>1.38</td><td>0.76</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Caveats. The source is HDR, so every still was converted to standard range the same way (Hable tone map); what you see in the Photos app will look brighter. The rankings judge only what's on camera; I don't know which lights were on in each setup. You sat in slightly different spots across setups (closest in 2 and 5), and unless you locked exposure, some of the differences are the camera compensating rather than the lights.</p>
+</main>
+</body>
+</html>

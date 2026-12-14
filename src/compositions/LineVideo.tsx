@@ -10,7 +10,7 @@ import { Waypoint, WaypointToken, belowDotOverride, makeWaypoints, resolveIndex 
 import { AnnotationSpec, resolveAnnotations } from "../engine/annotations";
 import { seriesData } from "../data/registry";
 import { seriesMeta } from "../data/seriesMeta";
-import { FRAME, Palette } from "../theme";
+import { FRAME, Palette, STROKE } from "../theme";
 import { resolveTheme } from "../themes";
 
 export const FPS = 30;
@@ -27,8 +27,14 @@ export type LineSpec = {
   id: string;
   /** 1 entry = single-line mode (waypoints). 2+ entries = static-label mode
    * (each line gets a label near its midpoint, no waypoints). Annotations
-   * work in either mode. */
-  series: { ref: string }[];
+   * work in either mode. `label` (multi-series only) overrides the
+   * registry's own title for just this line's on-chart label -- e.g. a
+   * short "Average"/"Median" instead of the registry's fuller "Average
+   * weeks unemployed" (which stays as the more complete standalone title
+   * for anything else that reads the registry, like a single-series
+   * chrome fallback) -- same {ref, label} shape CategoryBarSeriesSpec
+   * already uses, not a new pattern. */
+  series: { ref: string; label?: string }[];
   chrome?: { title?: string; subtitle?: string };
   palette?: "petrol" | "paper";
   /** Which src/themes/*.ts design to render with -- palette, type scale,
@@ -76,6 +82,29 @@ export type LineSpec = {
    * `window` (the same full extent waypoints resolve against), not
    * whatever's currently on screen. */
   annotations?: AnnotationSpec[];
+  /** Multi-series label placement -- see LineBody's own prop comment.
+   * Ignored in single-series mode. Defaults to "midpoint" (unchanged from
+   * before this field existed). */
+  seriesLabelMode?: "midpoint" | "endValue";
+  /** "endValue" mode only -- see LineBody's own prop comment. Defaults true. */
+  endValueShowName?: boolean;
+  /** "endValue" mode only: the shot (by name, see engine/shots.ts) whose
+   * progress fades the end labels in. Defaults to the last shot (unchanged
+   * behavior). Set to an earlier hold (e.g. "hold") to name the lines
+   * before a zoom, so they stay labeled through it. */
+  endValueFromShot?: string;
+  /** "endValue" mode with 3+ series only: stack the end labels as one
+   * right-aligned block, ordered by value -- the 2-series above/below
+   * alternation collides once several lines end close together. "above"
+   * (default) / "below" sit just past the highest / lowest endpoint; "top" /
+   * "bottom" pin the block to the plot's own top / bottom edge instead. Pick
+   * whichever is emptier; tuned by eye per spec, like waypointBelowDot. */
+  endValueStack?: "above" | "below" | "top" | "bottom";
+  /** Thin the line(s) across a shot (default "zoom"), easing from the
+   * standard STROKE widths to `series` (knockout scales with it). For
+   * multi-decade zoom-outs of dense daily data, where the full width reads
+   * as a solid band. Omit to keep the fixed width (unchanged default). */
+  zoomStroke?: { series: number; duringShot?: string };
   shots: Shot[];
 };
 
@@ -111,6 +140,13 @@ export const LineVideo: React.FC<LineSpec> = (spec) => {
     i === 0 && (s.kind === "draw" || s.kind === "hold") && !s.window ? { ...s, window: spec.window } : s
   );
   const state = resolveShot(shots, frame, FPS, dataByRef);
+  // Progress through just the LAST shot in the sequence (typically a
+  // trailing "hold") -- 0 for every frame before it starts, so an
+  // "endValue" label gated on this stays hidden for the entire draw/zoom
+  // and only appears once the reveal has actually finished, instead of
+  // fading in partway through like a "midpoint" label does.
+  const shotProgressNames = Object.keys(state.shotProgress);
+  const finalShotProgress = state.shotProgress[shotProgressNames[shotProgressNames.length - 1]] ?? 1;
 
   const outerWinStart = resolveIndex(primaryData, spec.window[0]);
   const outerWinEnd = resolveIndex(primaryData, spec.window[1]);
@@ -152,6 +188,15 @@ export const LineVideo: React.FC<LineSpec> = (spec) => {
     }
   }
 
+  // 2 lines alternate series/accent (unchanged); a 3rd line takes the
+  // palette's seriesAlt instead of repeating the first line's color.
+  const multiColors = spec.series.length > 2 ? [palette.series, palette.accent, palette.seriesAlt] : [palette.series, palette.accent];
+  const lineSeries: LineSeries[] = spec.series.map((s, i) => ({
+    data: dataByRef[i],
+    label: spec.series.length > 1 ? s.label ?? metaByRef[i].title : undefined,
+    color: spec.series.length > 1 ? multiColors[i % multiColors.length] : undefined,
+  }));
+
   // Only load+align the recessions series when a spec actually asks for it
   // -- most videos never touch it.
   const needsRecessions = (spec.annotations ?? []).includes("recessions");
@@ -162,14 +207,17 @@ export const LineVideo: React.FC<LineSpec> = (spec) => {
     { i0: outerWinStart, i1: outerWinEnd },
     state.xDomain,
     state.shotProgress,
-    recessionsAligned
+    recessionsAligned,
+    dataByRef,
+    lineSeries.map((l) => l.color)
   );
 
-  const lineSeries: LineSeries[] = spec.series.map((s, i) => ({
-    data: dataByRef[i],
-    label: spec.series.length > 1 ? metaByRef[i].title : undefined,
-    color: spec.series.length > 1 ? (i % 2 === 0 ? palette.series : palette.accent) : undefined,
-  }));
+  let lineStroke: { series: number; knockout: number } | undefined;
+  if (spec.zoomStroke) {
+    const p = ease(state.shotProgress[spec.zoomStroke.duringShot ?? "zoom"] ?? 0);
+    const series = STROKE.series + (spec.zoomStroke.series - STROKE.series) * p;
+    lineStroke = { series, knockout: series * (STROKE.knockout / STROKE.series) };
+  }
 
   const title = spec.chrome?.title ?? (spec.series.length === 1 ? primaryMeta.title : undefined);
   const subtitle = spec.chrome?.subtitle ?? (spec.series.length === 1 ? primaryMeta.subtitle : undefined);
@@ -201,6 +249,14 @@ export const LineVideo: React.FC<LineSpec> = (spec) => {
         waypoints={waypoints}
         annotations={annotations}
         topOffset={topOffset}
+        seriesLabelMode={spec.seriesLabelMode}
+        endValueDecimals={spec.displayDecimals ?? primaryMeta.decimals}
+        endValueShowName={spec.endValueShowName}
+        endValueStack={spec.endValueStack}
+        lineStroke={lineStroke}
+        endValueRevealProgress={
+          spec.endValueFromShot ? state.shotProgress[spec.endValueFromShot] ?? 0 : finalShotProgress
+        }
       />
     </ChartChrome>
   );

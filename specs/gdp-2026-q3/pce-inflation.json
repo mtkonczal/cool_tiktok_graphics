@@ -1,0 +1,53 @@
+{
+  "id": "pce-inflation",
+  "type": "timed-line",
+  "theme": "butter_on_espresso",
+  "window": [70.3, 98.5],
+  "chrome": {
+    "title": "PCE inflation",
+    "subtitle": "Prices, change from a year ago"
+  },
+  "freq": "monthly",
+  "range": ["2018-01-01", "latest"],
+  "xEvery": 2,
+  "y": {
+    "domain": [-0.5, 8.5],
+    "ticks": [0, 2, 4, 6, 8],
+    "decimals": 1,
+    "unit": "percent"
+  },
+  "series": [
+    {
+      "ref": "pce_inflation_yoy",
+      "label": "PCE inflation",
+      "color": "series",
+      "draw": [70.4, 72.4]
+    }
+  ],
+  "flags": [
+    {
+      "series": 0,
+      "find": { "date": "2026-09-01" },
+      "at": 75.4,
+      "lines": ["{v}", "{date}"],
+      "position": "above",
+      "color": "accent"
+    },
+    {
+      "series": 0,
+      "find": { "date": "2024-12-01" },
+      "at": 81.7,
+      "lines": ["{v}", "{date}"],
+      "position": "below",
+      "color": "series"
+    },
+    {
+      "series": 0,
+      "find": { "date": "2018-12-01" },
+      "at": 91.3,
+      "lines": ["{v}", "{date}"],
+      "position": "below",
+      "color": "series"
+    }
+  ]
+}

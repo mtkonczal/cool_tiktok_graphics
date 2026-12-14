@@ -1,0 +1,15 @@
+{
+  "id": "native-women-epop-2024-vs-2026",
+  "type": "year-compare",
+  "theme": "butter_on_espresso",
+  "series": [{ "ref": "native_women_prime_epop_nsa" }],
+  "chrome": {
+    "title": "Native-Born Women",
+    "subtitle": "Employment rate, ages 25–54, unadjusted"
+  },
+  "years": [2024, 2026],
+  "displayDecimals": 1,
+  "drawSeconds": 2.5,
+  "gapSeconds": 0.6,
+  "holdSeconds": 6.0
+}

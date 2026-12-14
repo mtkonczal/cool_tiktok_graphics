@@ -1,0 +1,18 @@
+{
+  "name": "native_job_finding_rate",
+  "source": "csv",
+  "fetched_at": "2026-10-07T15:01:54Z",
+  "units": "percent",
+  "decimals": 4,
+  "row_count": 139,
+  "first_date": "2015-01-01",
+  "last_date": "2026-07-01",
+  "last_value": 24.3898,
+  "csv": "../blogs_2026_09_deportations_any_native_benefit/output/h7_flows_monthly.csv",
+  "csv_md5": "1173890804c3461c6bf409a5e5436e31",
+  "csv_mtime": "2026-09-19T02:19:52Z",
+  "csv_repo_commit": "8756ecc",
+  "csv_uncommitted": false,
+  "filter": "grp == 'Native prime-age'",
+  "expr": "100 * zoo::rollmean(UE, 12, fill = NA, align = 'right')"
+}

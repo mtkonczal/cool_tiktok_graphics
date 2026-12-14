@@ -22,6 +22,50 @@ import laborShare from "./labor_share.json";
 import privateChange from "./private_change.json";
 import leisureChange from "./leisure_change.json";
 import localGovEducationChange from "./local_gov_education_change.json";
+import stateGovChange from "./state_gov_change.json";
+import womenCumulative2025 from "./women_cumulative_2025.json";
+import menCumulative2025 from "./men_cumulative_2025.json";
+import unemploymentDurationMean from "./unemployment_duration_mean.json";
+import unemploymentDurationMedian from "./unemployment_duration_median.json";
+import wtiOil from "./wti_oil.json";
+import treasury10y from "./treasury_10y.json";
+import treasury2y from "./treasury_2y.json";
+import treasury5y from "./treasury_5y.json";
+import treasury30y from "./treasury_30y.json";
+import netInterestGdp from "./net_interest_gdp.json";
+import pce6mAnnualized from "./pce_6m_annualized.json";
+import cpiYoy from "./cpi_yoy.json";
+import nativePrimeEpopNsa from "./native_prime_epop_nsa.json";
+import nativeMenPrimeEpopNsa from "./native_men_prime_epop_nsa.json";
+import nativeWomenPrimeEpopNsa from "./native_women_prime_epop_nsa.json";
+import nativeJobFindingRate from "./native_job_finding_rate.json";
+import nativeWageNominalYoyP10 from "./native_wage_nominal_yoy_p10.json";
+import nativeWageNominalYoyP20 from "./native_wage_nominal_yoy_p20.json";
+import nativeWageNominalYoyP50 from "./native_wage_nominal_yoy_p50.json";
+import nativeWageRealYoyP10 from "./native_wage_real_yoy_p10.json";
+import nativeWageRealYoyP20 from "./native_wage_real_yoy_p20.json";
+import nativeWageRealYoyP50 from "./native_wage_real_yoy_p50.json";
+import energyYoy from "./energy_yoy.json";
+import airfaresYoy from "./airfares_yoy.json";
+import coreGoodsYoy from "./core_goods_yoy.json";
+import coreServicesYoy from "./core_services_yoy.json";
+import realAheYoy from "./real_ahe_yoy.json";
+import threePctShare from "./three_pct_share.json";
+import gdpGrowthSaar from "./gdp_growth_saar.json";
+import gdpContribPce from "./gdp_contrib_pce.json";
+import gdpContribInvestment from "./gdp_contrib_investment.json";
+import gdpContribNetExports from "./gdp_contrib_net_exports.json";
+import gdpContribGovernment from "./gdp_contrib_government.json";
+import privateFinalDemandSaar from "./private_final_demand_saar.json";
+import realResidentialInvestment from "./real_residential_investment.json";
+import realResidentialInvestmentSaar from "./real_residential_investment_saar.json";
+import pceNominalYoy from "./pce_nominal_yoy.json";
+import pceRealYoy from "./pce_real_yoy.json";
+import pceInflationYoy from "./pce_inflation_yoy.json";
+import wagesRealYoy from "./wages_real_yoy.json";
+import wagesNominalYoy from "./wages_nominal_yoy.json";
+import savingRate from "./saving_rate.json";
+import realGdpLevel from "./real_gdp_level.json";
 import { DataRow } from "../engine/scales";
 
 export const SERIES_DATA: Record<string, DataRow[]> = {
@@ -45,6 +89,50 @@ export const SERIES_DATA: Record<string, DataRow[]> = {
   private_change: privateChange as DataRow[],
   leisure_change: leisureChange as DataRow[],
   local_gov_education_change: localGovEducationChange as DataRow[],
+  state_gov_change: stateGovChange as DataRow[],
+  women_cumulative_2025: womenCumulative2025 as DataRow[],
+  men_cumulative_2025: menCumulative2025 as DataRow[],
+  unemployment_duration_mean: unemploymentDurationMean as DataRow[],
+  unemployment_duration_median: unemploymentDurationMedian as DataRow[],
+  wti_oil: wtiOil as DataRow[],
+  treasury_10y: treasury10y as DataRow[],
+  treasury_2y: treasury2y as DataRow[],
+  treasury_5y: treasury5y as DataRow[],
+  treasury_30y: treasury30y as DataRow[],
+  net_interest_gdp: netInterestGdp as DataRow[],
+  pce_6m_annualized: pce6mAnnualized as DataRow[],
+  cpi_yoy: cpiYoy as DataRow[],
+  native_prime_epop_nsa: nativePrimeEpopNsa as DataRow[],
+  native_men_prime_epop_nsa: nativeMenPrimeEpopNsa as DataRow[],
+  native_women_prime_epop_nsa: nativeWomenPrimeEpopNsa as DataRow[],
+  native_job_finding_rate: nativeJobFindingRate as DataRow[],
+  native_wage_nominal_yoy_p10: nativeWageNominalYoyP10 as DataRow[],
+  native_wage_nominal_yoy_p20: nativeWageNominalYoyP20 as DataRow[],
+  native_wage_nominal_yoy_p50: nativeWageNominalYoyP50 as DataRow[],
+  native_wage_real_yoy_p10: nativeWageRealYoyP10 as DataRow[],
+  native_wage_real_yoy_p20: nativeWageRealYoyP20 as DataRow[],
+  native_wage_real_yoy_p50: nativeWageRealYoyP50 as DataRow[],
+  energy_yoy: energyYoy as DataRow[],
+  airfares_yoy: airfaresYoy as DataRow[],
+  core_goods_yoy: coreGoodsYoy as DataRow[],
+  core_services_yoy: coreServicesYoy as DataRow[],
+  real_ahe_yoy: realAheYoy as DataRow[],
+  three_pct_share: threePctShare as DataRow[],
+  gdp_growth_saar: gdpGrowthSaar as DataRow[],
+  gdp_contrib_pce: gdpContribPce as DataRow[],
+  gdp_contrib_investment: gdpContribInvestment as DataRow[],
+  gdp_contrib_net_exports: gdpContribNetExports as DataRow[],
+  gdp_contrib_government: gdpContribGovernment as DataRow[],
+  private_final_demand_saar: privateFinalDemandSaar as DataRow[],
+  real_residential_investment: realResidentialInvestment as DataRow[],
+  real_residential_investment_saar: realResidentialInvestmentSaar as DataRow[],
+  pce_nominal_yoy: pceNominalYoy as DataRow[],
+  pce_real_yoy: pceRealYoy as DataRow[],
+  pce_inflation_yoy: pceInflationYoy as DataRow[],
+  wages_real_yoy: wagesRealYoy as DataRow[],
+  wages_nominal_yoy: wagesNominalYoy as DataRow[],
+  saving_rate: savingRate as DataRow[],
+  real_gdp_level: realGdpLevel as DataRow[],
 };
 
 export function seriesData(ref: string): DataRow[] {

@@ -1,0 +1,46 @@
+{
+  "id": "treasury-yield-curve",
+  "type": "yield-curve",
+  "theme": "butter_on_espresso",
+  "chrome": {
+    "title": "Up across the curve",
+    "subtitle": "Treasury yields by maturity, %"
+  },
+  "maturities": [
+    {
+      "ref": "treasury_2y",
+      "label": "2-yr"
+    },
+    {
+      "ref": "treasury_5y",
+      "label": "5-yr"
+    },
+    {
+      "ref": "treasury_10y",
+      "label": "10-yr"
+    },
+    {
+      "ref": "treasury_30y",
+      "label": "30-yr"
+    }
+  ],
+  "curves": [
+    {
+      "date": "2026-01-02",
+      "label": "Start of year",
+      "at": 0.2
+    },
+    {
+      "date": "-1m",
+      "label": "A month ago",
+      "at": 1.4
+    },
+    {
+      "date": "latest",
+      "label": "Friday",
+      "at": 2.6
+    }
+  ],
+  "drawSeconds": 1.2,
+  "totalSeconds": 10
+}

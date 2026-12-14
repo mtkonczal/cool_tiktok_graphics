@@ -23,12 +23,35 @@ export type Annotation =
        * window, so a reference line reads as "compare the whole chart
        * against this," not just the range it was averaged over. */
       window?: ShotWindow;
+      /** Multi-series specs only: which series (0-based, into LineSpec's
+       * own `series` array) this line's value is computed from. Defaults to
+       * 0 (the primary series) -- every existing spec omits this and is
+       * unaffected. Also colors the line/label to match that series instead
+       * of the usual neutral palette.dim, so two hlines from two different
+       * series (e.g. each series' own prior-year average) read as visually
+       * tied to their own line, not two identical generic reference lines. */
+      seriesIndex?: number;
       from?: string;
       until?: string;
     }
   | { kind: "vline"; at: WaypointToken; label: string; from?: string; until?: string }
   | { kind: "band"; window: ShotWindow; label?: string; from?: string; until?: string }
-  | { kind: "point"; at: WaypointToken; value?: AnnotationValueExpr; label: string; from?: string; until?: string }
+  | {
+      kind: "point";
+      at: WaypointToken;
+      value?: AnnotationValueExpr;
+      /** "{date}" is replaced with the resolved point's "Mon YYYY" -- so a
+       * self-resolving `at` (e.g. "lastAbove:...") keeps a correct label. */
+      label: string;
+      /** Multi-series specs only: resolve `at`/`value` against this series
+       * (0-based) and color the dot to match it. Defaults to 0. */
+      seriesIndex?: number;
+      /** Which way the label runs from its dot. Default: by position
+       * (left/center/right thirds), same as waypoint labels. */
+      align?: "start" | "middle" | "end";
+      from?: string;
+      until?: string;
+    }
   | {
       kind: "free";
       /** Fractional position (0-1) within TEXTSAFE, not tied to any date --
@@ -46,12 +69,22 @@ export type Annotation =
 export type AnnotationSpec = Annotation | "recessions";
 
 export type ResolvedAnnotation =
-  | { kind: "hline"; value: number; label: string; labelIdx: number; leftIdx: number; rightIdx: number; opacity: number }
+  | {
+      kind: "hline";
+      value: number;
+      label: string;
+      labelIdx: number;
+      leftIdx: number;
+      rightIdx: number;
+      opacity: number;
+      color?: string;
+    }
   | { kind: "vline"; idx: number; label: string; opacity: number }
   | { kind: "band"; i0: number; i1: number; label?: string; opacity: number }
-  | { kind: "point"; idx: number; value: number; label: string; opacity: number }
+  | { kind: "point"; idx: number; value: number; label: string; opacity: number; color?: string; align?: "start" | "middle" | "end" }
   | { kind: "free"; x: number; y: number; label: string; align: "start" | "middle" | "end"; opacity: number };
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MEAN_RE = /^mean:(.+)\.\.(.+)$/;
 const VALUE_RE = /^value:(.+)$/;
 
@@ -124,7 +157,13 @@ export function resolveAnnotations(
   outerWindow: { i0: number; i1: number },
   xDomain: [number, number],
   shotProgress: Record<string, number>,
-  recessionsData?: DataRow[]
+  recessionsData?: DataRow[],
+  /** All series' data (aligned onto the primary grid) and their resolved
+   * on-chart colors, indexed the same as a multi-series LineSpec's own
+   * `series` array -- only consulted when an hline sets `seriesIndex`.
+   * Omitted by every caller that doesn't need per-series hlines. */
+  seriesData?: DataRow[][],
+  seriesColors?: (string | undefined)[]
 ): ResolvedAnnotation[] {
   const out: ResolvedAnnotation[] = [];
   for (const spec of specs) {
@@ -139,7 +178,8 @@ export function resolveAnnotations(
     const opacity = resolveAnnotationOpacity(shotProgress, spec.from, spec.until);
 
     if (spec.kind === "hline") {
-      const value = resolveValueExpr(data, spec.value, outerWindow);
+      const valueData = spec.seriesIndex !== undefined && seriesData ? seriesData[spec.seriesIndex] : data;
+      const value = resolveValueExpr(valueData, spec.value, outerWindow);
       const win = spec.window ? resolveWindow(data, spec.window) : outerWindow;
       const labelIdx = resolveIndex(data, spec.labelAt, outerWindow);
       out.push({
@@ -154,6 +194,7 @@ export function resolveAnnotations(
         leftIdx: Math.max(win.i0, xDomain[0]),
         rightIdx: Math.min(win.i1, xDomain[1]),
         opacity,
+        color: spec.seriesIndex !== undefined ? seriesColors?.[spec.seriesIndex] : undefined,
       });
     } else if (spec.kind === "vline") {
       out.push({ kind: "vline", idx: resolveIndex(data, spec.at, outerWindow), label: spec.label, opacity });
@@ -161,10 +202,14 @@ export function resolveAnnotations(
       const win = resolveWindow(data, spec.window);
       out.push({ kind: "band", i0: win.i0, i1: win.i1, label: spec.label, opacity });
     } else if (spec.kind === "point") {
-      const idx = resolveIndex(data, spec.at, outerWindow);
-      const value = spec.value !== undefined ? resolveValueExpr(data, spec.value, outerWindow) : data[idx].value;
+      const pData = spec.seriesIndex !== undefined && seriesData ? seriesData[spec.seriesIndex] : data;
+      const idx = resolveIndex(pData, spec.at, outerWindow);
+      const value = spec.value !== undefined ? resolveValueExpr(pData, spec.value, outerWindow) : pData[idx].value;
       if (value === null) throw new Error(`resolveAnnotations: point at "${spec.at}" has no value and none was given`);
-      out.push({ kind: "point", idx, value, label: spec.label, opacity });
+      const [y, m] = pData[idx].date.split("-").map(Number);
+      const label = spec.label.replace("{date}", `${MONTHS[m - 1]} ${y}`);
+      const color = spec.seriesIndex !== undefined ? seriesColors?.[spec.seriesIndex] : undefined;
+      out.push({ kind: "point", idx, value, label, opacity, color, align: spec.align });
     } else {
       out.push({ kind: "free", x: spec.x, y: spec.y, label: spec.label, align: spec.align ?? "middle", opacity });
     }

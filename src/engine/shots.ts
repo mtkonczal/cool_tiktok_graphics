@@ -83,9 +83,15 @@ export function resolveWindow(data: DataRow[], window: ShotWindow): { i0: number
 // `dataArrays` is every plotted series, already aligned onto a shared date
 // grid (see alignToGrid in scales.ts) -- a 2-line spec's y-domain spans
 // both lines rather than clipping whichever isn't first.
+// Breathing room either side of a window, as a fraction of its span.
+// Exported so LineBody can invert it and recover the window's real end
+// (the x-axis tick anchor) from the padded domain.
+export const X_PAD_LO = 0.02;
+export const X_PAD_HI = 0.05;
+
 function windowGeom(dataArrays: DataRow[][], i0: number, i1: number) {
   const span = i1 - i0;
-  const xDomain: [number, number] = [i0 - span * 0.02, i1 + span * 0.05];
+  const xDomain: [number, number] = [i0 - span * X_PAD_LO, i1 + span * X_PAD_HI];
   const yDomain = ylimForMulti(dataArrays, i0, i1);
   const cb = dataMaxAndPadMulti(dataArrays, i0, i1);
   return { xDomain, yDomain, cb };

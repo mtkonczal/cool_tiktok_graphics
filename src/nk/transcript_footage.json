@@ -1,0 +1,4471 @@
+{
+"source": "nk_dervied_raw.mov (274.32s, 1080x1920 HEVC, 30fps)",
+"asr": "mlx-whisper large-v3-turbo + vocab prompt; cross-checked vs unprompted whisper and parakeet-mlx v3; hand-corrected (see nk_derived/build_transcript.py)",
+"words": [
+{
+"text": "The",
+"start": 0.0,
+"end": 0.14
+},
+{
+"text": "people",
+"start": 0.14,
+"end": 0.44
+},
+{
+"text": "demand",
+"start": 0.44,
+"end": 0.86
+},
+{
+"text": "it.",
+"start": 0.86,
+"end": 1.08
+},
+{
+"text": "The",
+"start": 1.34,
+"end": 1.46
+},
+{
+"text": "comments",
+"start": 1.46,
+"end": 1.96
+},
+{
+"text": "cry",
+"start": 1.96,
+"end": 2.22
+},
+{
+"text": "out",
+"start": 2.22,
+"end": 2.44
+},
+{
+"text": "for",
+"start": 2.44,
+"end": 2.62
+},
+{
+"text": "it.",
+"start": 2.62,
+"end": 2.82
+},
+{
+"text": "We're",
+"start": 3.04,
+"end": 3.38
+},
+{
+"text": "going",
+"start": 3.38,
+"end": 3.46
+},
+{
+"text": "to",
+"start": 3.46,
+"end": 3.6
+},
+{
+"text": "speedrun",
+"start": 3.6,
+"end": 4.2
+},
+{
+"text": "the",
+"start": 4.2,
+"end": 4.38
+},
+{
+"text": "derivation",
+"start": 4.38,
+"end": 4.9
+},
+{
+"text": "of",
+"start": 4.9,
+"end": 5.06
+},
+{
+"text": "the",
+"start": 5.06,
+"end": 5.18
+},
+{
+"text": "three",
+"start": 5.18,
+"end": 5.4
+},
+{
+"text": "equation",
+"start": 5.4,
+"end": 5.84
+},
+{
+"text": "New",
+"start": 5.84,
+"end": 6.12
+},
+{
+"text": "Keynesian",
+"start": 6.12,
+"end": 6.58
+},
+{
+"text": "model,",
+"start": 6.58,
+"end": 6.84
+},
+{
+"text": "the",
+"start": 7.08,
+"end": 7.4
+},
+{
+"text": "winner",
+"start": 7.4,
+"end": 7.64
+},
+{
+"text": "of",
+"start": 7.64,
+"end": 7.94
+},
+{
+"text": "the",
+"start": 7.94,
+"end": 8.1
+},
+{
+"text": "Economics",
+"start": 8.1,
+"end": 8.74
+},
+{
+"text": "Nobel",
+"start": 8.74,
+"end": 9.0
+},
+{
+"text": "Prize",
+"start": 9.0,
+"end": 9.38
+},
+{
+"text": "this",
+"start": 9.38,
+"end": 9.58
+},
+{
+"text": "week,",
+"start": 9.58,
+"end": 9.82
+},
+{
+"text": "from",
+"start": 10.04,
+"end": 10.2
+},
+{
+"text": "microfounded",
+"start": 10.2,
+"end": 10.96
+},
+{
+"text": "first",
+"start": 10.96,
+"end": 11.24
+},
+{
+"text": "principles.",
+"start": 11.24,
+"end": 11.66
+},
+{
+"text": "Stay",
+"start": 12.0,
+"end": 12.48
+},
+{
+"text": "to",
+"start": 12.48,
+"end": 12.6
+},
+{
+"text": "the",
+"start": 12.6,
+"end": 12.7
+},
+{
+"text": "very",
+"start": 12.7,
+"end": 12.94
+},
+{
+"text": "end",
+"start": 12.94,
+"end": 13.18
+},
+{
+"text": "to",
+"start": 13.18,
+"end": 13.32
+},
+{
+"text": "see",
+"start": 13.32,
+"end": 13.48
+},
+{
+"text": "which",
+"start": 13.48,
+"end": 13.8
+},
+{
+"text": "of",
+"start": 13.8,
+"end": 13.96
+},
+{
+"text": "these",
+"start": 13.96,
+"end": 14.24
+},
+{
+"text": "equations",
+"start": 14.24,
+"end": 14.72
+},
+{
+"text": "I",
+"start": 14.72,
+"end": 14.98
+},
+{
+"text": "have",
+"start": 14.98,
+"end": 15.24
+},
+{
+"text": "tattooed",
+"start": 15.24,
+"end": 15.8
+},
+{
+"text": "on",
+"start": 15.8,
+"end": 15.92
+},
+{
+"text": "my",
+"start": 15.92,
+"end": 16.06
+},
+{
+"text": "body.",
+"start": 16.06,
+"end": 16.42
+},
+{
+"text": "You",
+"start": 16.6,
+"end": 16.8
+},
+{
+"text": "can",
+"start": 16.8,
+"end": 16.92
+},
+{
+"text": "make",
+"start": 16.92,
+"end": 17.1
+},
+{
+"text": "a",
+"start": 17.1,
+"end": 17.2
+},
+{
+"text": "guess",
+"start": 17.2,
+"end": 17.46
+},
+{
+"text": "now.",
+"start": 17.46,
+"end": 17.78
+},
+{
+"text": "To",
+"start": 18.1,
+"end": 18.58
+},
+{
+"text": "be",
+"start": 18.58,
+"end": 18.7
+},
+{
+"text": "clear,",
+"start": 18.7,
+"end": 18.92
+},
+{
+"text": "I'm",
+"start": 19.04,
+"end": 19.12
+},
+{
+"text": "going",
+"start": 19.12,
+"end": 19.18
+},
+{
+"text": "to",
+"start": 19.18,
+"end": 19.2
+},
+{
+"text": "turn",
+"start": 19.2,
+"end": 19.46
+},
+{
+"text": "this",
+"start": 19.46,
+"end": 20.12
+},
+{
+"text": "into",
+"start": 20.12,
+"end": 20.94
+},
+{
+"text": "this.",
+"start": 20.94,
+"end": 21.54
+},
+{
+"text": "Let's",
+"start": 21.94,
+"end": 22.42
+},
+{
+"text": "see",
+"start": 22.42,
+"end": 22.52
+},
+{
+"text": "if",
+"start": 22.52,
+"end": 22.62
+},
+{
+"text": "we",
+"start": 22.62,
+"end": 22.7
+},
+{
+"text": "can",
+"start": 22.7,
+"end": 22.76
+},
+{
+"text": "get",
+"start": 22.76,
+"end": 22.9
+},
+{
+"text": "it",
+"start": 22.9,
+"end": 23.0
+},
+{
+"text": "done",
+"start": 23.0,
+"end": 23.1
+},
+{
+"text": "in",
+"start": 23.1,
+"end": 23.26
+},
+{
+"text": "under",
+"start": 23.26,
+"end": 23.56
+},
+{
+"text": "four",
+"start": 23.56,
+"end": 23.82
+},
+{
+"text": "minutes.",
+"start": 23.82,
+"end": 24.14
+},
+{
+"text": "Let's",
+"start": 24.4,
+"end": 24.6
+},
+{
+"text": "rock.",
+"start": 24.6,
+"end": 24.82
+},
+{
+"text": "First,",
+"start": 24.82,
+"end": 25.56
+},
+{
+"text": "households.",
+"start": 25.84,
+"end": 26.24
+},
+{
+"text": "They",
+"start": 26.46,
+"end": 26.72
+},
+{
+"text": "love",
+"start": 26.72,
+"end": 27.1
+},
+{
+"text": "spending",
+"start": 27.1,
+"end": 27.46
+},
+{
+"text": "money.",
+"start": 27.46,
+"end": 27.78
+},
+{
+"text": "They",
+"start": 27.94,
+"end": 28.02
+},
+{
+"text": "love",
+"start": 28.02,
+"end": 28.2
+},
+{
+"text": "buying",
+"start": 28.2,
+"end": 28.56
+},
+{
+"text": "things",
+"start": 28.56,
+"end": 28.82
+},
+{
+"text": "on",
+"start": 28.82,
+"end": 28.96
+},
+{
+"text": "their",
+"start": 28.96,
+"end": 29.1
+},
+{
+"text": "phones.",
+"start": 29.1,
+"end": 29.48
+},
+{
+"text": "They",
+"start": 29.7,
+"end": 29.78
+},
+{
+"text": "hate",
+"start": 29.78,
+"end": 30.24
+},
+{
+"text": "working.",
+"start": 30.24,
+"end": 30.8
+},
+{
+"text": "Super",
+"start": 31.12,
+"end": 31.6
+},
+{
+"text": "relatable.",
+"start": 31.6,
+"end": 32.02
+},
+{
+"text": "That's",
+"start": 32.44,
+"end": 32.92
+},
+{
+"text": "their",
+"start": 32.92,
+"end": 33.06
+},
+{
+"text": "utility.",
+"start": 33.06,
+"end": 33.44
+},
+{
+"text": "And",
+"start": 33.68,
+"end": 34.08
+},
+{
+"text": "they're",
+"start": 34.08,
+"end": 34.22
+},
+{
+"text": "forward-looking.",
+"start": 34.22,
+"end": 34.82
+},
+{
+"text": "They're",
+"start": 34.96,
+"end": 35.08
+},
+{
+"text": "always",
+"start": 35.08,
+"end": 35.28
+},
+{
+"text": "thinking",
+"start": 35.28,
+"end": 35.5
+},
+{
+"text": "about",
+"start": 35.5,
+"end": 35.7
+},
+{
+"text": "their",
+"start": 35.7,
+"end": 35.84
+},
+{
+"text": "future,",
+"start": 35.84,
+"end": 36.2
+},
+{
+"text": "discounted",
+"start": 36.4,
+"end": 36.8
+},
+{
+"text": "by",
+"start": 36.8,
+"end": 36.98
+},
+{
+"text": "beta.",
+"start": 36.98,
+"end": 37.2
+},
+{
+"text": "They",
+"start": 37.56,
+"end": 38.04
+},
+{
+"text": "also",
+"start": 38.04,
+"end": 38.22
+},
+{
+"text": "have",
+"start": 38.22,
+"end": 38.36
+},
+{
+"text": "a",
+"start": 38.36,
+"end": 38.46
+},
+{
+"text": "budget.",
+"start": 38.46,
+"end": 38.7
+},
+{
+"text": "They",
+"start": 38.86,
+"end": 38.92
+},
+{
+"text": "spend",
+"start": 38.92,
+"end": 39.2
+},
+{
+"text": "what",
+"start": 39.2,
+"end": 39.34
+},
+{
+"text": "they",
+"start": 39.34,
+"end": 39.48
+},
+{
+"text": "make",
+"start": 39.48,
+"end": 39.72
+},
+{
+"text": "across",
+"start": 39.72,
+"end": 40.0
+},
+{
+"text": "time",
+"start": 40.0,
+"end": 40.32
+},
+{
+"text": "and,",
+"start": 40.32,
+"end": 40.52
+},
+{
+"text": "ideally,",
+"start": 40.68,
+"end": 40.94
+},
+{
+"text": "just",
+"start": 41.2,
+"end": 41.34
+},
+{
+"text": "like",
+"start": 41.34,
+"end": 41.54
+},
+{
+"text": "us,",
+"start": 41.54,
+"end": 41.76
+},
+{
+"text": "don't",
+"start": 41.92,
+"end": 42.2
+},
+{
+"text": "get",
+"start": 42.2,
+"end": 42.44
+},
+{
+"text": "involved",
+"start": 42.44,
+"end": 42.78
+},
+{
+"text": "in",
+"start": 42.78,
+"end": 42.94
+},
+{
+"text": "Ponzi",
+"start": 42.94,
+"end": 43.32
+},
+{
+"text": "schemes.",
+"start": 43.32,
+"end": 43.72
+},
+{
+"text": "Buying",
+"start": 44.2,
+"end": 44.68
+},
+{
+"text": "stuff",
+"start": 44.68,
+"end": 44.96
+},
+{
+"text": "and",
+"start": 44.96,
+"end": 45.08
+},
+{
+"text": "bonds",
+"start": 45.08,
+"end": 45.42
+},
+{
+"text": "on",
+"start": 45.42,
+"end": 45.58
+},
+{
+"text": "one",
+"start": 45.58,
+"end": 45.92
+},
+{
+"text": "side",
+"start": 45.92,
+"end": 46.2
+},
+{
+"text": "for",
+"start": 46.2,
+"end": 46.4
+},
+{
+"text": "spending",
+"start": 46.4,
+"end": 46.8
+},
+{
+"text": "and",
+"start": 46.8,
+"end": 47.48
+},
+{
+"text": "old",
+"start": 47.48,
+"end": 47.86
+},
+{
+"text": "bonds,",
+"start": 47.86,
+"end": 48.2
+},
+{
+"text": "wages,",
+"start": 48.36,
+"end": 48.58
+},
+{
+"text": "profits,",
+"start": 48.76,
+"end": 49.0
+},
+{
+"text": "and",
+"start": 49.06,
+"end": 49.16
+},
+{
+"text": "transfers",
+"start": 49.16,
+"end": 49.46
+},
+{
+"text": "on",
+"start": 49.46,
+"end": 49.64
+},
+{
+"text": "the",
+"start": 49.64,
+"end": 49.74
+},
+{
+"text": "other",
+"start": 49.74,
+"end": 49.9
+},
+{
+"text": "side",
+"start": 49.9,
+"end": 50.14
+},
+{
+"text": "for",
+"start": 50.14,
+"end": 50.28
+},
+{
+"text": "making.",
+"start": 50.28,
+"end": 50.56
+},
+{
+"text": "Set",
+"start": 50.86,
+"end": 51.34
+},
+{
+"text": "up",
+"start": 51.34,
+"end": 51.46
+},
+{
+"text": "the",
+"start": 51.46,
+"end": 51.58
+},
+{
+"text": "Lagrangian",
+"start": 51.58,
+"end": 52.18
+},
+{
+"text": "and",
+"start": 52.18,
+"end": 52.38
+},
+{
+"text": "whip",
+"start": 52.38,
+"end": 52.56
+},
+{
+"text": "out",
+"start": 52.56,
+"end": 52.72
+},
+{
+"text": "three",
+"start": 52.72,
+"end": 52.94
+},
+{
+"text": "derivatives.",
+"start": 52.94,
+"end": 53.4
+},
+{
+"text": "Pew,",
+"start": 53.4,
+"end": 53.86
+},
+{
+"text": "pew,",
+"start": 54.02,
+"end": 54.1
+},
+{
+"text": "pew.",
+"start": 54.18,
+"end": 54.3
+},
+{
+"text": "Lambda",
+"start": 54.84,
+"end": 55.32
+},
+{
+"text": "is",
+"start": 55.32,
+"end": 55.52
+},
+{
+"text": "marginal",
+"start": 55.52,
+"end": 55.84
+},
+{
+"text": "utility.",
+"start": 55.84,
+"end": 56.3
+},
+{
+"text": "The",
+"start": 56.48,
+"end": 56.58
+},
+{
+"text": "real",
+"start": 56.58,
+"end": 56.82
+},
+{
+"text": "wage",
+"start": 56.82,
+"end": 57.18
+},
+{
+"text": "is",
+"start": 57.18,
+"end": 57.42
+},
+{
+"text": "the",
+"start": 57.42,
+"end": 57.56
+},
+{
+"text": "marginal",
+"start": 57.56,
+"end": 57.9
+},
+{
+"text": "rate",
+"start": 57.9,
+"end": 58.12
+},
+{
+"text": "of",
+"start": 58.12,
+"end": 58.3
+},
+{
+"text": "substitution.",
+"start": 58.3,
+"end": 58.86
+},
+{
+"text": "And",
+"start": 59.1,
+"end": 59.46
+},
+{
+"text": "the",
+"start": 59.46,
+"end": 59.54
+},
+{
+"text": "bond",
+"start": 59.54,
+"end": 59.76
+},
+{
+"text": "condition",
+"start": 59.76,
+"end": 60.2
+},
+{
+"text": "rearranged",
+"start": 60.2,
+"end": 60.84
+},
+{
+"text": "is",
+"start": 60.84,
+"end": 61.2
+},
+{
+"text": "the",
+"start": 61.2,
+"end": 61.76
+},
+{
+"text": "Euler",
+"start": 61.76,
+"end": 62.1
+},
+{
+"text": "equation.",
+"start": 62.1,
+"end": 62.58
+},
+{
+"text": "Classic.",
+"start": 63.02,
+"end": 63.5
+},
+{
+"text": "Let's",
+"start": 64.06,
+"end": 64.54
+},
+{
+"text": "dig",
+"start": 64.54,
+"end": 64.68
+},
+{
+"text": "into",
+"start": 64.68,
+"end": 64.84
+},
+{
+"text": "this",
+"start": 64.84,
+"end": 65.02
+},
+{
+"text": "consumption",
+"start": 65.02,
+"end": 65.42
+},
+{
+"text": "Euler",
+"start": 65.42,
+"end": 65.72
+},
+{
+"text": "equation,",
+"start": 65.72,
+"end": 66.14
+},
+{
+"text": "which",
+"start": 66.14,
+"end": 66.44
+},
+{
+"text": "also",
+"start": 66.44,
+"end": 66.7
+},
+{
+"text": "just",
+"start": 66.7,
+"end": 67.08
+},
+{
+"text": "won",
+"start": 67.08,
+"end": 67.24
+},
+{
+"text": "the",
+"start": 67.24,
+"end": 67.34
+},
+{
+"text": "Nobel",
+"start": 67.34,
+"end": 67.54
+},
+{
+"text": "Prize",
+"start": 67.54,
+"end": 67.86
+},
+{
+"text": "this",
+"start": 67.86,
+"end": 68.06
+},
+{
+"text": "week.",
+"start": 68.06,
+"end": 68.28
+},
+{
+"text": "The",
+"start": 68.44,
+"end": 68.84
+},
+{
+"text": "left",
+"start": 68.84,
+"end": 69.0
+},
+{
+"text": "side",
+"start": 69.0,
+"end": 69.2
+},
+{
+"text": "is",
+"start": 69.2,
+"end": 69.36
+},
+{
+"text": "what",
+"start": 69.36,
+"end": 69.86
+},
+{
+"text": "a",
+"start": 69.86,
+"end": 70.3
+},
+{
+"text": "bit",
+"start": 70.3,
+"end": 70.56
+},
+{
+"text": "more",
+"start": 70.56,
+"end": 70.8
+},
+{
+"text": "spending",
+"start": 70.8,
+"end": 71.18
+},
+{
+"text": "is",
+"start": 71.18,
+"end": 71.44
+},
+{
+"text": "worth",
+"start": 71.44,
+"end": 71.66
+},
+{
+"text": "today.",
+"start": 71.66,
+"end": 72.14
+},
+{
+"text": "And",
+"start": 72.42,
+"end": 72.9
+},
+{
+"text": "the",
+"start": 72.9,
+"end": 73.04
+},
+{
+"text": "right",
+"start": 73.04,
+"end": 73.28
+},
+{
+"text": "side",
+"start": 73.28,
+"end": 73.48
+},
+{
+"text": "is",
+"start": 73.48,
+"end": 73.64
+},
+{
+"text": "what",
+"start": 73.64,
+"end": 73.78
+},
+{
+"text": "it's",
+"start": 73.78,
+"end": 74.02
+},
+{
+"text": "worth",
+"start": 74.02,
+"end": 74.42
+},
+{
+"text": "if",
+"start": 74.42,
+"end": 74.72
+},
+{
+"text": "you",
+"start": 74.72,
+"end": 74.92
+},
+{
+"text": "save",
+"start": 74.92,
+"end": 75.26
+},
+{
+"text": "it",
+"start": 75.26,
+"end": 75.36
+},
+{
+"text": "and",
+"start": 75.36,
+"end": 75.46
+},
+{
+"text": "spend",
+"start": 75.46,
+"end": 75.64
+},
+{
+"text": "it",
+"start": 75.64,
+"end": 75.78
+},
+{
+"text": "tomorrow.",
+"start": 75.78,
+"end": 76.14
+},
+{
+"text": "You",
+"start": 76.84,
+"end": 77.32
+},
+{
+"text": "ideally",
+"start": 77.32,
+"end": 77.68
+},
+{
+"text": "shift",
+"start": 77.68,
+"end": 78.02
+},
+{
+"text": "spending",
+"start": 78.02,
+"end": 78.32
+},
+{
+"text": "until",
+"start": 78.32,
+"end": 78.56
+},
+{
+"text": "the",
+"start": 78.56,
+"end": 78.72
+},
+{
+"text": "two",
+"start": 78.72,
+"end": 78.88
+},
+{
+"text": "sides",
+"start": 78.88,
+"end": 79.16
+},
+{
+"text": "balance.",
+"start": 79.16,
+"end": 79.54
+},
+{
+"text": "Sure,",
+"start": 79.86,
+"end": 80.1
+},
+{
+"text": "why",
+"start": 80.2,
+"end": 80.3
+},
+{
+"text": "not?",
+"start": 80.3,
+"end": 80.48
+},
+{
+"text": "If",
+"start": 80.48,
+"end": 81.18
+},
+{
+"text": "life",
+"start": 81.18,
+"end": 81.42
+},
+{
+"text": "wants",
+"start": 81.42,
+"end": 81.66
+},
+{
+"text": "you",
+"start": 81.66,
+"end": 81.76
+},
+{
+"text": "to",
+"start": 81.76,
+"end": 81.84
+},
+{
+"text": "be",
+"start": 81.84,
+"end": 81.94
+},
+{
+"text": "indifferent",
+"start": 81.94,
+"end": 82.3
+},
+{
+"text": "to",
+"start": 82.3,
+"end": 82.7
+},
+{
+"text": "spending",
+"start": 82.7,
+"end": 83.26
+},
+{
+"text": "a",
+"start": 83.26,
+"end": 83.5
+},
+{
+"text": "little",
+"start": 83.5,
+"end": 83.68
+},
+{
+"text": "bit",
+"start": 83.68,
+"end": 83.96
+},
+{
+"text": "more",
+"start": 83.96,
+"end": 84.26
+},
+{
+"text": "or",
+"start": 84.26,
+"end": 84.42
+},
+{
+"text": "less",
+"start": 84.42,
+"end": 84.58
+},
+{
+"text": "today",
+"start": 84.58,
+"end": 84.98
+},
+{
+"text": "versus",
+"start": 84.98,
+"end": 85.5
+},
+{
+"text": "spending",
+"start": 85.5,
+"end": 85.82
+},
+{
+"text": "a",
+"start": 85.82,
+"end": 85.98
+},
+{
+"text": "little",
+"start": 85.98,
+"end": 86.06
+},
+{
+"text": "bit",
+"start": 86.06,
+"end": 86.16
+},
+{
+"text": "more",
+"start": 86.16,
+"end": 86.4
+},
+{
+"text": "or",
+"start": 86.4,
+"end": 86.5
+},
+{
+"text": "less",
+"start": 86.5,
+"end": 86.68
+},
+{
+"text": "tomorrow,",
+"start": 86.68,
+"end": 87.16
+},
+{
+"text": "the",
+"start": 87.46,
+"end": 87.84
+},
+{
+"text": "markets",
+"start": 87.84,
+"end": 88.18
+},
+{
+"text": "make",
+"start": 88.18,
+"end": 88.4
+},
+{
+"text": "that",
+"start": 88.4,
+"end": 88.6
+},
+{
+"text": "work.",
+"start": 88.6,
+"end": 88.92
+},
+{
+"text": "Log",
+"start": 89.82,
+"end": 90.28
+},
+{
+"text": "linearize",
+"start": 90.28,
+"end": 90.74
+},
+{
+"text": "this.",
+"start": 90.74,
+"end": 90.92
+},
+{
+"text": "Literally",
+"start": 91.1,
+"end": 91.26
+},
+{
+"text": "take",
+"start": 91.26,
+"end": 91.6
+},
+{
+"text": "the",
+"start": 91.6,
+"end": 91.76
+},
+{
+"text": "logarithms",
+"start": 91.76,
+"end": 92.26
+},
+{
+"text": "of",
+"start": 92.26,
+"end": 92.42
+},
+{
+"text": "both",
+"start": 92.42,
+"end": 92.6
+},
+{
+"text": "sides",
+"start": 92.6,
+"end": 92.88
+},
+{
+"text": "like",
+"start": 92.88,
+"end": 93.04
+},
+{
+"text": "you're",
+"start": 93.04,
+"end": 93.2
+},
+{
+"text": "in",
+"start": 93.2,
+"end": 93.28
+},
+{
+"text": "high",
+"start": 93.28,
+"end": 93.42
+},
+{
+"text": "school",
+"start": 93.42,
+"end": 93.74
+},
+{
+"text": "and",
+"start": 93.74,
+"end": 94.26
+},
+{
+"text": "solve",
+"start": 94.26,
+"end": 94.52
+},
+{
+"text": "for",
+"start": 94.52,
+"end": 94.68
+},
+{
+"text": "consumption",
+"start": 94.68,
+"end": 95.08
+},
+{
+"text": "today.",
+"start": 95.08,
+"end": 95.4
+},
+{
+"text": "Now,",
+"start": 95.94,
+"end": 96.4
+},
+{
+"text": "there's",
+"start": 96.44,
+"end": 96.58
+},
+{
+"text": "no",
+"start": 96.58,
+"end": 96.72
+},
+{
+"text": "investment,",
+"start": 96.72,
+"end": 97.12
+},
+{
+"text": "no",
+"start": 97.26,
+"end": 97.3
+},
+{
+"text": "government,",
+"start": 97.3,
+"end": 97.66
+},
+{
+"text": "and",
+"start": 97.96,
+"end": 98.14
+},
+{
+"text": "households",
+"start": 98.14,
+"end": 98.56
+},
+{
+"text": "own",
+"start": 98.56,
+"end": 98.74
+},
+{
+"text": "the",
+"start": 98.74,
+"end": 98.86
+},
+{
+"text": "firms.",
+"start": 98.86,
+"end": 99.1
+},
+{
+"text": "So",
+"start": 99.1,
+"end": 99.28
+},
+{
+"text": "everything",
+"start": 99.28,
+"end": 99.64
+},
+{
+"text": "that",
+"start": 99.64,
+"end": 99.86
+},
+{
+"text": "gets",
+"start": 99.86,
+"end": 100.04
+},
+{
+"text": "produced",
+"start": 100.04,
+"end": 100.34
+},
+{
+"text": "gets",
+"start": 100.34,
+"end": 100.56
+},
+{
+"text": "eaten.",
+"start": 100.56,
+"end": 100.84
+},
+{
+"text": "C",
+"start": 101.44,
+"end": 101.64
+},
+{
+"text": "swaps",
+"start": 101.64,
+"end": 102.16
+},
+{
+"text": "in",
+"start": 102.16,
+"end": 102.34
+},
+{
+"text": "for",
+"start": 102.34,
+"end": 102.52
+},
+{
+"text": "Y,",
+"start": 102.52,
+"end": 102.76
+},
+{
+"text": "which",
+"start": 102.92,
+"end": 103.0
+},
+{
+"text": "is",
+"start": 103.0,
+"end": 103.1
+},
+{
+"text": "like",
+"start": 103.1,
+"end": 103.22
+},
+{
+"text": "GDP",
+"start": 103.22,
+"end": 103.66
+},
+{
+"text": "output,",
+"start": 103.66,
+"end": 104.22
+},
+{
+"text": "all",
+"start": 104.58,
+"end": 104.7
+},
+{
+"text": "the",
+"start": 104.7,
+"end": 104.78
+},
+{
+"text": "things",
+"start": 104.78,
+"end": 104.98
+},
+{
+"text": "you",
+"start": 104.98,
+"end": 105.1
+},
+{
+"text": "love.",
+"start": 105.1,
+"end": 105.4
+},
+{
+"text": "Swap",
+"start": 105.68,
+"end": 106.08
+},
+{
+"text": "it",
+"start": 106.08,
+"end": 106.18
+},
+{
+"text": "in.",
+"start": 106.18,
+"end": 106.3
+},
+{
+"text": "Same",
+"start": 106.38,
+"end": 106.54
+},
+{
+"text": "equation",
+"start": 106.54,
+"end": 106.92
+},
+{
+"text": "in",
+"start": 106.92,
+"end": 107.1
+},
+{
+"text": "a",
+"start": 107.1,
+"end": 107.14
+},
+{
+"text": "world",
+"start": 107.14,
+"end": 107.28
+},
+{
+"text": "where",
+"start": 107.28,
+"end": 107.44
+},
+{
+"text": "prices",
+"start": 107.44,
+"end": 107.74
+},
+{
+"text": "are",
+"start": 107.74,
+"end": 107.9
+},
+{
+"text": "fully",
+"start": 107.9,
+"end": 108.14
+},
+{
+"text": "flexible.",
+"start": 108.14,
+"end": 108.72
+},
+{
+"text": "Therefore,",
+"start": 109.26,
+"end": 109.66
+},
+{
+"text": "output",
+"start": 109.94,
+"end": 110.18
+},
+{
+"text": "is",
+"start": 110.18,
+"end": 110.36
+},
+{
+"text": "at",
+"start": 110.36,
+"end": 110.46
+},
+{
+"text": "its",
+"start": 110.46,
+"end": 110.62
+},
+{
+"text": "natural",
+"start": 110.62,
+"end": 111.0
+},
+{
+"text": "level",
+"start": 111.0,
+"end": 111.26
+},
+{
+"text": "and",
+"start": 111.26,
+"end": 111.4
+},
+{
+"text": "the",
+"start": 111.4,
+"end": 111.5
+},
+{
+"text": "real",
+"start": 111.5,
+"end": 111.66
+},
+{
+"text": "rate",
+"start": 111.66,
+"end": 111.82
+},
+{
+"text": "is",
+"start": 111.82,
+"end": 111.94
+},
+{
+"text": "at",
+"start": 111.94,
+"end": 112.08
+},
+{
+"text": "the",
+"start": 112.08,
+"end": 112.34
+},
+{
+"text": "natural",
+"start": 112.34,
+"end": 112.76
+},
+{
+"text": "rate,",
+"start": 112.76,
+"end": 113.1
+},
+{
+"text": "rⁿ.",
+"start": 113.26,
+"end": 113.78
+},
+{
+"text": "Subtract",
+"start": 114.46,
+"end": 114.86
+},
+{
+"text": "one",
+"start": 114.86,
+"end": 115.22
+},
+{
+"text": "from",
+"start": 115.22,
+"end": 115.84
+},
+{
+"text": "the",
+"start": 115.84,
+"end": 116.0
+},
+{
+"text": "other.",
+"start": 116.0,
+"end": 116.18
+},
+{
+"text": "What's",
+"start": 116.3,
+"end": 116.48
+},
+{
+"text": "left",
+"start": 116.48,
+"end": 116.66
+},
+{
+"text": "is",
+"start": 116.66,
+"end": 116.82
+},
+{
+"text": "the",
+"start": 116.82,
+"end": 116.94
+},
+{
+"text": "output",
+"start": 116.94,
+"end": 117.28
+},
+{
+"text": "gap.",
+"start": 117.28,
+"end": 117.62
+},
+{
+"text": "And",
+"start": 117.9,
+"end": 118.3
+},
+{
+"text": "that's",
+"start": 118.3,
+"end": 118.64
+},
+{
+"text": "the",
+"start": 118.64,
+"end": 119.12
+},
+{
+"text": "new",
+"start": 119.12,
+"end": 119.3
+},
+{
+"text": "Keynesian",
+"start": 119.3,
+"end": 119.7
+},
+{
+"text": "IS",
+"start": 119.7,
+"end": 119.96
+},
+{
+"text": "curve.",
+"start": 119.96,
+"end": 120.24
+},
+{
+"text": "Let's",
+"start": 120.78,
+"end": 121.26
+},
+{
+"text": "talk",
+"start": 121.26,
+"end": 121.42
+},
+{
+"text": "about",
+"start": 121.42,
+"end": 121.58
+},
+{
+"text": "each",
+"start": 121.58,
+"end": 121.78
+},
+{
+"text": "part",
+"start": 121.78,
+"end": 122.0
+},
+{
+"text": "very",
+"start": 122.0,
+"end": 122.24
+},
+{
+"text": "quickly.",
+"start": 122.24,
+"end": 122.58
+},
+{
+"text": "Today's",
+"start": 122.78,
+"end": 123.26
+},
+{
+"text": "output",
+"start": 123.26,
+"end": 123.54
+},
+{
+"text": "gap",
+"start": 123.54,
+"end": 123.8
+},
+{
+"text": "depends",
+"start": 123.8,
+"end": 124.14
+},
+{
+"text": "on",
+"start": 124.14,
+"end": 124.3
+},
+{
+"text": "the",
+"start": 124.3,
+"end": 124.38
+},
+{
+"text": "gap",
+"start": 124.38,
+"end": 124.56
+},
+{
+"text": "you",
+"start": 124.56,
+"end": 124.7
+},
+{
+"text": "expect",
+"start": 124.7,
+"end": 124.98
+},
+{
+"text": "tomorrow.",
+"start": 124.98,
+"end": 125.3
+},
+{
+"text": "That's",
+"start": 125.46,
+"end": 125.62
+},
+{
+"text": "the",
+"start": 125.62,
+"end": 125.82
+},
+{
+"text": "brainiac",
+"start": 125.82,
+"end": 126.4
+},
+{
+"text": "forward-looking",
+"start": 126.4,
+"end": 127.18
+},
+{
+"text": "part.",
+"start": 127.18,
+"end": 127.52
+},
+{
+"text": "Then",
+"start": 127.92,
+"end": 128.3
+},
+{
+"text": "you",
+"start": 128.3,
+"end": 128.4
+},
+{
+"text": "have",
+"start": 128.4,
+"end": 128.56
+},
+{
+"text": "real",
+"start": 128.56,
+"end": 128.8
+},
+{
+"text": "interest",
+"start": 128.8,
+"end": 129.08
+},
+{
+"text": "rates.",
+"start": 129.08,
+"end": 129.5
+},
+{
+"text": "Real",
+"start": 129.88,
+"end": 130.3
+},
+{
+"text": "interest",
+"start": 130.3,
+"end": 130.54
+},
+{
+"text": "rates",
+"start": 130.54,
+"end": 130.78
+},
+{
+"text": "above",
+"start": 130.78,
+"end": 131.02
+},
+{
+"text": "the",
+"start": 131.02,
+"end": 131.22
+},
+{
+"text": "natural",
+"start": 131.22,
+"end": 131.52
+},
+{
+"text": "rate?",
+"start": 131.52,
+"end": 131.84
+},
+{
+"text": "People",
+"start": 132.02,
+"end": 132.36
+},
+{
+"text": "save.",
+"start": 132.36,
+"end": 132.7
+},
+{
+"text": "Spending",
+"start": 132.86,
+"end": 133.12
+},
+{
+"text": "falls",
+"start": 133.12,
+"end": 133.46
+},
+{
+"text": "and",
+"start": 133.46,
+"end": 133.66
+},
+{
+"text": "the",
+"start": 133.66,
+"end": 133.76
+},
+{
+"text": "gap",
+"start": 133.76,
+"end": 133.96
+},
+{
+"text": "goes",
+"start": 133.96,
+"end": 134.2
+},
+{
+"text": "negative.",
+"start": 134.2,
+"end": 134.54
+},
+{
+"text": "Now,",
+"start": 135.0,
+"end": 135.36
+},
+{
+"text": "firms.",
+"start": 135.52,
+"end": 135.92
+},
+{
+"text": "I",
+"start": 136.12,
+"end": 136.44
+},
+{
+"text": "hope",
+"start": 136.44,
+"end": 136.6
+},
+{
+"text": "you",
+"start": 136.6,
+"end": 136.72
+},
+{
+"text": "enjoyed",
+"start": 136.72,
+"end": 136.98
+},
+{
+"text": "this",
+"start": 136.98,
+"end": 137.18
+},
+{
+"text": "last",
+"start": 137.18,
+"end": 137.46
+},
+{
+"text": "part",
+"start": 137.46,
+"end": 137.68
+},
+{
+"text": "because",
+"start": 137.68,
+"end": 137.92
+},
+{
+"text": "this",
+"start": 137.92,
+"end": 138.28
+},
+{
+"text": "part",
+"start": 138.28,
+"end": 138.46
+},
+{
+"text": "is",
+"start": 138.46,
+"end": 138.56
+},
+{
+"text": "going",
+"start": 138.56,
+"end": 138.66
+},
+{
+"text": "to",
+"start": 138.66,
+"end": 138.72
+},
+{
+"text": "get",
+"start": 138.72,
+"end": 138.84
+},
+{
+"text": "jankier.",
+"start": 138.84,
+"end": 139.28
+},
+{
+"text": "But",
+"start": 139.6,
+"end": 140.08
+},
+{
+"text": "we",
+"start": 140.08,
+"end": 140.18
+},
+{
+"text": "should",
+"start": 140.18,
+"end": 140.32
+},
+{
+"text": "pause",
+"start": 140.32,
+"end": 140.58
+},
+{
+"text": "to",
+"start": 140.58,
+"end": 140.68
+},
+{
+"text": "say",
+"start": 140.68,
+"end": 140.82
+},
+{
+"text": "God",
+"start": 140.82,
+"end": 141.2
+},
+{
+"text": "bless",
+"start": 141.2,
+"end": 141.5
+},
+{
+"text": "Joe",
+"start": 141.5,
+"end": 141.7
+},
+{
+"text": "Stiglitz,",
+"start": 141.7,
+"end": 142.12
+},
+{
+"text": "absolute",
+"start": 142.28,
+"end": 142.62
+},
+{
+"text": "GOAT",
+"start": 142.62,
+"end": 143.04
+},
+{
+"text": "economist",
+"start": 143.04,
+"end": 143.54
+},
+{
+"text": "who",
+"start": 143.54,
+"end": 143.76
+},
+{
+"text": "with",
+"start": 143.76,
+"end": 143.94
+},
+{
+"text": "Dixit",
+"start": 143.94,
+"end": 144.32
+},
+{
+"text": "blessed",
+"start": 144.32,
+"end": 144.7
+},
+{
+"text": "us",
+"start": 144.7,
+"end": 144.92
+},
+{
+"text": "with",
+"start": 144.92,
+"end": 145.04
+},
+{
+"text": "a",
+"start": 145.04,
+"end": 145.16
+},
+{
+"text": "framework",
+"start": 145.16,
+"end": 145.52
+},
+{
+"text": "to",
+"start": 145.52,
+"end": 145.72
+},
+{
+"text": "properly",
+"start": 145.72,
+"end": 146.1
+},
+{
+"text": "model",
+"start": 146.1,
+"end": 146.44
+},
+{
+"text": "imperfect",
+"start": 146.44,
+"end": 146.72
+},
+{
+"text": "markets.",
+"start": 146.72,
+"end": 147.34
+},
+{
+"text": "Here's",
+"start": 147.34,
+"end": 148.18
+},
+{
+"text": "him",
+"start": 148.18,
+"end": 148.3
+},
+{
+"text": "and",
+"start": 148.3,
+"end": 148.4
+},
+{
+"text": "I",
+"start": 148.4,
+"end": 148.5
+},
+{
+"text": "hanging",
+"start": 148.5,
+"end": 148.7
+},
+{
+"text": "out",
+"start": 148.7,
+"end": 148.9
+},
+{
+"text": "at",
+"start": 148.9,
+"end": 149.08
+},
+{
+"text": "John",
+"start": 149.08,
+"end": 149.24
+},
+{
+"text": "Maynard",
+"start": 149.24,
+"end": 149.52
+},
+{
+"text": "Keynes's",
+"start": 149.52,
+"end": 149.9
+},
+{
+"text": "room",
+"start": 150.06,
+"end": 150.28
+},
+{
+"text": "at",
+"start": 150.28,
+"end": 150.48
+},
+{
+"text": "King's",
+"start": 150.48,
+"end": 150.83
+},
+{
+"text": "College,",
+"start": 150.83,
+"end": 151.18
+},
+{
+"text": "Cambridge",
+"start": 151.38,
+"end": 151.68
+},
+{
+"text": "back",
+"start": 151.68,
+"end": 152.0
+},
+{
+"text": "in",
+"start": 152.0,
+"end": 152.16
+},
+{
+"text": "2010",
+"start": 152.16,
+"end": 152.52
+},
+{
+"text": "for",
+"start": 152.52,
+"end": 152.72
+},
+{
+"text": "an",
+"start": 152.72,
+"end": 152.84
+},
+{
+"text": "INET",
+"start": 152.84,
+"end": 153.1
+},
+{
+"text": "conference.",
+"start": 153.1,
+"end": 153.52
+},
+{
+"text": "There's",
+"start": 153.78,
+"end": 154.24
+},
+{
+"text": "Duncan",
+"start": 154.24,
+"end": 154.48
+},
+{
+"text": "Grant",
+"start": 154.48,
+"end": 154.86
+},
+{
+"text": "art",
+"start": 154.86,
+"end": 155.04
+},
+{
+"text": "on",
+"start": 155.04,
+"end": 155.18
+},
+{
+"text": "the",
+"start": 155.18,
+"end": 155.26
+},
+{
+"text": "wall.",
+"start": 155.26,
+"end": 155.5
+},
+{
+"text": "If",
+"start": 155.84,
+"end": 156.14
+},
+{
+"text": "you",
+"start": 156.14,
+"end": 156.24
+},
+{
+"text": "know,",
+"start": 156.24,
+"end": 156.38
+},
+{
+"text": "you",
+"start": 156.5,
+"end": 156.56
+},
+{
+"text": "know.",
+"start": 156.56,
+"end": 156.72
+},
+{
+"text": "Later,",
+"start": 157.3,
+"end": 157.7
+},
+{
+"text": "I",
+"start": 157.78,
+"end": 157.84
+},
+{
+"text": "would",
+"start": 157.84,
+"end": 157.96
+},
+{
+"text": "do",
+"start": 157.96,
+"end": 158.1
+},
+{
+"text": "shots",
+"start": 158.1,
+"end": 158.48
+},
+{
+"text": "while",
+"start": 158.48,
+"end": 158.66
+},
+{
+"text": "sitting",
+"start": 158.66,
+"end": 158.9
+},
+{
+"text": "in",
+"start": 158.9,
+"end": 159.04
+},
+{
+"text": "John",
+"start": 159.04,
+"end": 159.2
+},
+{
+"text": "Maynard",
+"start": 159.2,
+"end": 159.46
+},
+{
+"text": "Keynes's",
+"start": 159.46,
+"end": 159.72
+},
+{
+"text": "bathtub.",
+"start": 159.82,
+"end": 160.28
+},
+{
+"text": "As",
+"start": 160.54,
+"end": 160.86
+},
+{
+"text": "one",
+"start": 160.86,
+"end": 161.06
+},
+{
+"text": "does",
+"start": 161.06,
+"end": 161.32
+},
+{
+"text": "in",
+"start": 161.32,
+"end": 161.645
+},
+{
+"text": "life.",
+"start": 161.645,
+"end": 161.97
+},
+{
+"text": "Team",
+"start": 161.97,
+"end": 162.295
+},
+{
+"text": "Macro.",
+"start": 162.295,
+"end": 162.62
+},
+{
+"text": "So",
+"start": 163.36,
+"end": 163.62
+},
+{
+"text": "we",
+"start": 163.62,
+"end": 163.7
+},
+{
+"text": "have",
+"start": 163.7,
+"end": 163.82
+},
+{
+"text": "Dixit-Stiglitz",
+"start": 163.82,
+"end": 164.62
+},
+{
+"text": "monopolistic",
+"start": 164.62,
+"end": 165.38
+},
+{
+"text": "competition",
+"start": 165.38,
+"end": 166.0
+},
+{
+"text": "setup.",
+"start": 166.0,
+"end": 166.38
+},
+{
+"text": "A",
+"start": 166.66,
+"end": 166.82
+},
+{
+"text": "final-good",
+"start": 166.82,
+"end": 167.38
+},
+{
+"text": "firm",
+"start": 167.38,
+"end": 167.82
+},
+{
+"text": "bundles",
+"start": 167.82,
+"end": 168.18
+},
+{
+"text": "a",
+"start": 168.18,
+"end": 168.3
+},
+{
+"text": "continuum",
+"start": 168.3,
+"end": 168.7
+},
+{
+"text": "of",
+"start": 168.7,
+"end": 168.9
+},
+{
+"text": "slightly",
+"start": 168.9,
+"end": 169.18
+},
+{
+"text": "differentiated",
+"start": 169.18,
+"end": 169.82
+},
+{
+"text": "goods.",
+"start": 169.82,
+"end": 170.16
+},
+{
+"text": "That",
+"start": 170.42,
+"end": 170.94
+},
+{
+"text": "hands",
+"start": 170.94,
+"end": 171.3
+},
+{
+"text": "every",
+"start": 171.3,
+"end": 171.8
+},
+{
+"text": "producer",
+"start": 171.8,
+"end": 172.26
+},
+{
+"text": "just",
+"start": 172.26,
+"end": 172.52
+},
+{
+"text": "a",
+"start": 172.52,
+"end": 172.72
+},
+{
+"text": "tiny",
+"start": 172.72,
+"end": 173.06
+},
+{
+"text": "bit",
+"start": 173.06,
+"end": 173.28
+},
+{
+"text": "of",
+"start": 173.28,
+"end": 173.42
+},
+{
+"text": "pricing",
+"start": 173.42,
+"end": 173.76
+},
+{
+"text": "power.",
+"start": 173.76,
+"end": 174.06
+},
+{
+"text": "So",
+"start": 174.22,
+"end": 174.32
+},
+{
+"text": "how",
+"start": 174.32,
+"end": 174.5
+},
+{
+"text": "they",
+"start": 174.5,
+"end": 174.68
+},
+{
+"text": "set",
+"start": 174.68,
+"end": 174.92
+},
+{
+"text": "prices",
+"start": 174.92,
+"end": 175.36
+},
+{
+"text": "matter.",
+"start": 175.36,
+"end": 175.7
+},
+{
+"text": "But",
+"start": 175.7,
+"end": 176.44
+},
+{
+"text": "prices",
+"start": 176.44,
+"end": 176.72
+},
+{
+"text": "are",
+"start": 176.72,
+"end": 176.92
+},
+{
+"text": "sticky.",
+"start": 176.92,
+"end": 177.4
+},
+{
+"text": "Calvo",
+"start": 177.64,
+"end": 178.0
+},
+{
+"text": "style.",
+"start": 178.0,
+"end": 178.26
+},
+{
+"text": "Each",
+"start": 178.56,
+"end": 178.88
+},
+{
+"text": "period,",
+"start": 178.88,
+"end": 179.18
+},
+{
+"text": "you",
+"start": 179.32,
+"end": 179.34
+},
+{
+"text": "get",
+"start": 179.34,
+"end": 179.44
+},
+{
+"text": "to",
+"start": 179.44,
+"end": 179.56
+},
+{
+"text": "reset",
+"start": 179.56,
+"end": 179.86
+},
+{
+"text": "with",
+"start": 179.86,
+"end": 180.0
+},
+{
+"text": "a",
+"start": 180.0,
+"end": 180.12
+},
+{
+"text": "probability",
+"start": 180.12,
+"end": 180.62
+},
+{
+"text": "one",
+"start": 180.62,
+"end": 180.94
+},
+{
+"text": "minus",
+"start": 180.94,
+"end": 181.18
+},
+{
+"text": "theta.",
+"start": 181.18,
+"end": 181.58
+},
+{
+"text": "You",
+"start": 181.88,
+"end": 182.18
+},
+{
+"text": "reset",
+"start": 182.18,
+"end": 182.54
+},
+{
+"text": "your",
+"start": 182.54,
+"end": 182.68
+},
+{
+"text": "prices.",
+"start": 182.68,
+"end": 183.06
+},
+{
+"text": "Otherwise,",
+"start": 183.26,
+"end": 183.44
+},
+{
+"text": "you're",
+"start": 183.64,
+"end": 183.72
+},
+{
+"text": "stuck.",
+"start": 183.72,
+"end": 184.04
+},
+{
+"text": "Assuming",
+"start": 184.4,
+"end": 184.88
+},
+{
+"text": "some",
+"start": 184.88,
+"end": 185.08
+},
+{
+"text": "constant",
+"start": 185.08,
+"end": 185.44
+},
+{
+"text": "returns,",
+"start": 185.44,
+"end": 185.82
+},
+{
+"text": "if",
+"start": 186.0,
+"end": 186.08
+},
+{
+"text": "you",
+"start": 186.08,
+"end": 186.18
+},
+{
+"text": "could",
+"start": 186.18,
+"end": 186.44
+},
+{
+"text": "reset",
+"start": 186.44,
+"end": 186.76
+},
+{
+"text": "at",
+"start": 186.76,
+"end": 186.92
+},
+{
+"text": "any",
+"start": 186.92,
+"end": 187.06
+},
+{
+"text": "time,",
+"start": 187.06,
+"end": 187.32
+},
+{
+"text": "you",
+"start": 187.5,
+"end": 187.8
+},
+{
+"text": "charge",
+"start": 187.8,
+"end": 188.04
+},
+{
+"text": "a",
+"start": 188.04,
+"end": 188.2
+},
+{
+"text": "fixed",
+"start": 188.2,
+"end": 188.52
+},
+{
+"text": "markup",
+"start": 188.52,
+"end": 188.86
+},
+{
+"text": "over",
+"start": 188.86,
+"end": 189.06
+},
+{
+"text": "marginal",
+"start": 189.06,
+"end": 189.4
+},
+{
+"text": "cost.",
+"start": 189.4,
+"end": 189.86
+},
+{
+"text": "Yet",
+"start": 190.42,
+"end": 190.9
+},
+{
+"text": "marginal",
+"start": 190.9,
+"end": 191.26
+},
+{
+"text": "costs",
+"start": 191.26,
+"end": 191.62
+},
+{
+"text": "move",
+"start": 191.62,
+"end": 191.86
+},
+{
+"text": "with",
+"start": 191.86,
+"end": 192.0
+},
+{
+"text": "the",
+"start": 192.0,
+"end": 192.1
+},
+{
+"text": "output",
+"start": 192.1,
+"end": 192.42
+},
+{
+"text": "gap.",
+"start": 192.42,
+"end": 192.7
+},
+{
+"text": "So",
+"start": 192.8,
+"end": 192.88
+},
+{
+"text": "when",
+"start": 192.88,
+"end": 192.98
+},
+{
+"text": "the",
+"start": 192.98,
+"end": 193.08
+},
+{
+"text": "economy",
+"start": 193.08,
+"end": 193.48
+},
+{
+"text": "runs",
+"start": 193.48,
+"end": 193.9
+},
+{
+"text": "hot,",
+"start": 193.9,
+"end": 194.34
+},
+{
+"text": "every",
+"start": 194.56,
+"end": 194.78
+},
+{
+"text": "firm",
+"start": 194.78,
+"end": 195.08
+},
+{
+"text": "wants",
+"start": 195.08,
+"end": 195.38
+},
+{
+"text": "a",
+"start": 195.38,
+"end": 195.5
+},
+{
+"text": "higher",
+"start": 195.5,
+"end": 195.74
+},
+{
+"text": "price.",
+"start": 195.74,
+"end": 196.16
+},
+{
+"text": "Maybe",
+"start": 196.64,
+"end": 197.12
+},
+{
+"text": "you",
+"start": 197.12,
+"end": 197.22
+},
+{
+"text": "experienced",
+"start": 197.22,
+"end": 197.62
+},
+{
+"text": "this",
+"start": 197.62,
+"end": 197.92
+},
+{
+"text": "in",
+"start": 197.92,
+"end": 198.16
+},
+{
+"text": "the",
+"start": 198.16,
+"end": 198.24
+},
+{
+"text": "last",
+"start": 198.24,
+"end": 198.5
+},
+{
+"text": "six",
+"start": 198.5,
+"end": 198.72
+},
+{
+"text": "years.",
+"start": 198.72,
+"end": 198.96
+},
+{
+"text": "I",
+"start": 199.08,
+"end": 199.14
+},
+{
+"text": "don't",
+"start": 199.14,
+"end": 199.28
+},
+{
+"text": "know.",
+"start": 199.28,
+"end": 199.42
+},
+{
+"text": "The",
+"start": 199.54,
+"end": 199.66
+},
+{
+"text": "price",
+"start": 199.66,
+"end": 199.9
+},
+{
+"text": "level",
+"start": 199.9,
+"end": 200.14
+},
+{
+"text": "is",
+"start": 200.14,
+"end": 200.24
+},
+{
+"text": "an",
+"start": 200.24,
+"end": 200.34
+},
+{
+"text": "average",
+"start": 200.34,
+"end": 200.58
+},
+{
+"text": "of",
+"start": 200.58,
+"end": 200.74
+},
+{
+"text": "old",
+"start": 200.74,
+"end": 200.92
+},
+{
+"text": "prices",
+"start": 200.92,
+"end": 201.3
+},
+{
+"text": "and",
+"start": 201.3,
+"end": 201.48
+},
+{
+"text": "new",
+"start": 201.48,
+"end": 201.64
+},
+{
+"text": "prices.",
+"start": 201.64,
+"end": 202.06
+},
+{
+"text": "So",
+"start": 202.06,
+"end": 202.34
+},
+{
+"text": "inflation",
+"start": 202.34,
+"end": 202.74
+},
+{
+"text": "is",
+"start": 202.74,
+"end": 202.94
+},
+{
+"text": "just",
+"start": 202.94,
+"end": 203.08
+},
+{
+"text": "the",
+"start": 203.08,
+"end": 203.22
+},
+{
+"text": "share",
+"start": 203.22,
+"end": 203.44
+},
+{
+"text": "of",
+"start": 203.44,
+"end": 203.6
+},
+{
+"text": "firms",
+"start": 203.6,
+"end": 203.78
+},
+{
+"text": "that",
+"start": 203.78,
+"end": 203.92
+},
+{
+"text": "reset",
+"start": 203.92,
+"end": 204.24
+},
+{
+"text": "times",
+"start": 204.24,
+"end": 204.48
+},
+{
+"text": "how",
+"start": 204.48,
+"end": 204.68
+},
+{
+"text": "far",
+"start": 204.68,
+"end": 204.86
+},
+{
+"text": "they",
+"start": 204.86,
+"end": 205.02
+},
+{
+"text": "move.",
+"start": 205.02,
+"end": 205.34
+},
+{
+"text": "A",
+"start": 205.5,
+"end": 205.82
+},
+{
+"text": "resetting",
+"start": 205.82,
+"end": 206.28
+},
+{
+"text": "firm",
+"start": 206.28,
+"end": 206.48
+},
+{
+"text": "might",
+"start": 206.48,
+"end": 206.64
+},
+{
+"text": "be",
+"start": 206.64,
+"end": 206.78
+},
+{
+"text": "stuck",
+"start": 206.78,
+"end": 207.02
+},
+{
+"text": "for",
+"start": 207.02,
+"end": 207.18
+},
+{
+"text": "a",
+"start": 207.18,
+"end": 207.3
+},
+{
+"text": "while.",
+"start": 207.3,
+"end": 207.46
+},
+{
+"text": "So",
+"start": 207.58,
+"end": 207.66
+},
+{
+"text": "it",
+"start": 207.66,
+"end": 207.8
+},
+{
+"text": "doesn't",
+"start": 207.8,
+"end": 208.1
+},
+{
+"text": "aim",
+"start": 208.1,
+"end": 208.42
+},
+{
+"text": "at",
+"start": 208.42,
+"end": 208.66
+},
+{
+"text": "just",
+"start": 208.66,
+"end": 208.9
+},
+{
+"text": "today's",
+"start": 208.9,
+"end": 209.6
+},
+{
+"text": "ideal",
+"start": 209.6,
+"end": 209.84
+},
+{
+"text": "price.",
+"start": 209.84,
+"end": 210.16
+},
+{
+"text": "It",
+"start": 210.24,
+"end": 210.3
+},
+{
+"text": "aims",
+"start": 210.3,
+"end": 210.5
+},
+{
+"text": "at",
+"start": 210.5,
+"end": 210.64
+},
+{
+"text": "a",
+"start": 210.64,
+"end": 210.8
+},
+{
+"text": "weighted",
+"start": 210.8,
+"end": 211.04
+},
+{
+"text": "average",
+"start": 211.04,
+"end": 211.46
+},
+{
+"text": "of",
+"start": 211.46,
+"end": 211.62
+},
+{
+"text": "every",
+"start": 211.62,
+"end": 211.84
+},
+{
+"text": "future",
+"start": 211.84,
+"end": 212.24
+},
+{
+"text": "one",
+"start": 212.24,
+"end": 212.46
+},
+{
+"text": "discounted",
+"start": 212.46,
+"end": 212.9
+},
+{
+"text": "by",
+"start": 212.9,
+"end": 213.06
+},
+{
+"text": "beta",
+"start": 213.06,
+"end": 213.34
+},
+{
+"text": "and",
+"start": 213.34,
+"end": 213.76
+},
+{
+"text": "by",
+"start": 213.76,
+"end": 213.9
+},
+{
+"text": "the",
+"start": 213.9,
+"end": 214.02
+},
+{
+"text": "odds",
+"start": 214.02,
+"end": 214.24
+},
+{
+"text": "it's",
+"start": 214.24,
+"end": 214.48
+},
+{
+"text": "still",
+"start": 214.48,
+"end": 214.6
+},
+{
+"text": "stuck.",
+"start": 214.6,
+"end": 214.94
+},
+{
+"text": "Plug",
+"start": 215.2,
+"end": 215.64
+},
+{
+"text": "that",
+"start": 215.64,
+"end": 215.8
+},
+{
+"text": "into",
+"start": 215.8,
+"end": 215.98
+},
+{
+"text": "the",
+"start": 215.98,
+"end": 216.1
+},
+{
+"text": "inflation",
+"start": 216.1,
+"end": 216.44
+},
+{
+"text": "equation.",
+"start": 216.44,
+"end": 216.92
+},
+{
+"text": "Subtract,",
+"start": 217.22,
+"end": 217.66
+},
+{
+"text": "substitute,",
+"start": 217.76,
+"end": 218.0
+},
+{
+"text": "collect",
+"start": 218.18,
+"end": 218.3
+},
+{
+"text": "terms.",
+"start": 218.3,
+"end": 218.6
+},
+{
+"text": "Yeah,",
+"start": 218.74,
+"end": 218.82
+},
+{
+"text": "yeah,",
+"start": 218.88,
+"end": 218.98
+},
+{
+"text": "yeah.",
+"start": 219.06,
+"end": 219.16
+},
+{
+"text": "And",
+"start": 219.36,
+"end": 219.66
+},
+{
+"text": "out",
+"start": 219.66,
+"end": 219.8
+},
+{
+"text": "pops",
+"start": 219.8,
+"end": 220.08
+},
+{
+"text": "the",
+"start": 220.08,
+"end": 220.32
+},
+{
+"text": "New",
+"start": 220.32,
+"end": 220.93
+},
+{
+"text": "Keynesian",
+"start": 220.93,
+"end": 221.54
+},
+{
+"text": "Phillips",
+"start": 221.54,
+"end": 221.74
+},
+{
+"text": "curve.",
+"start": 221.74,
+"end": 221.98
+},
+{
+"text": "Inflation",
+"start": 222.4,
+"end": 222.84
+},
+{
+"text": "today",
+"start": 222.84,
+"end": 223.06
+},
+{
+"text": "is",
+"start": 223.06,
+"end": 223.22
+},
+{
+"text": "expected",
+"start": 223.22,
+"end": 223.84
+},
+{
+"text": "inflation",
+"start": 223.84,
+"end": 224.24
+},
+{
+"text": "tomorrow",
+"start": 224.24,
+"end": 224.58
+},
+{
+"text": "plus",
+"start": 224.58,
+"end": 224.96
+},
+{
+"text": "kappa",
+"start": 224.96,
+"end": 225.36
+},
+{
+"text": "times",
+"start": 225.36,
+"end": 225.62
+},
+{
+"text": "the",
+"start": 225.62,
+"end": 225.72
+},
+{
+"text": "output",
+"start": 225.72,
+"end": 225.98
+},
+{
+"text": "gap.",
+"start": 225.98,
+"end": 226.26
+},
+{
+"text": "The",
+"start": 226.5,
+"end": 226.7
+},
+{
+"text": "last",
+"start": 226.7,
+"end": 226.86
+},
+{
+"text": "one's",
+"start": 226.86,
+"end": 227.08
+},
+{
+"text": "the",
+"start": 227.08,
+"end": 227.16
+},
+{
+"text": "easiest.",
+"start": 227.16,
+"end": 227.44
+},
+{
+"text": "Just",
+"start": 227.44,
+"end": 227.68
+},
+{
+"text": "two",
+"start": 227.68,
+"end": 228.3
+},
+{
+"text": "equations,",
+"start": 228.3,
+"end": 228.72
+},
+{
+"text": "three",
+"start": 228.9,
+"end": 228.96
+},
+{
+"text": "unknowns.",
+"start": 228.96,
+"end": 229.24
+},
+{
+"text": "Somebody",
+"start": 229.72,
+"end": 230.16
+},
+{
+"text": "has",
+"start": 230.16,
+"end": 230.44
+},
+{
+"text": "to",
+"start": 230.44,
+"end": 230.56
+},
+{
+"text": "set",
+"start": 230.56,
+"end": 230.78
+},
+{
+"text": "i.",
+"start": 230.78,
+"end": 230.96
+},
+{
+"text": "And",
+"start": 231.24,
+"end": 231.62
+},
+{
+"text": "that's",
+"start": 231.62,
+"end": 231.88
+},
+{
+"text": "the",
+"start": 231.88,
+"end": 231.96
+},
+{
+"text": "central",
+"start": 231.96,
+"end": 232.2
+},
+{
+"text": "bank,",
+"start": 232.2,
+"end": 232.5
+},
+{
+"text": "which",
+"start": 232.6,
+"end": 232.74
+},
+{
+"text": "gets",
+"start": 232.74,
+"end": 232.96
+},
+{
+"text": "magical",
+"start": 232.96,
+"end": 233.38
+},
+{
+"text": "properties",
+"start": 233.38,
+"end": 233.8
+},
+{
+"text": "in",
+"start": 233.8,
+"end": 233.96
+},
+{
+"text": "this",
+"start": 233.96,
+"end": 234.08
+},
+{
+"text": "model.",
+"start": 234.08,
+"end": 234.4
+},
+{
+"text": "You",
+"start": 234.54,
+"end": 234.86
+},
+{
+"text": "can",
+"start": 234.86,
+"end": 234.94
+},
+{
+"text": "understand",
+"start": 234.94,
+"end": 235.26
+},
+{
+"text": "why",
+"start": 235.26,
+"end": 235.46
+},
+{
+"text": "central",
+"start": 235.46,
+"end": 235.74
+},
+{
+"text": "bankers",
+"start": 235.74,
+"end": 236.12
+},
+{
+"text": "love",
+"start": 236.12,
+"end": 236.52
+},
+{
+"text": "these",
+"start": 236.52,
+"end": 236.74
+},
+{
+"text": "equations.",
+"start": 236.74,
+"end": 237.2
+},
+{
+"text": "And",
+"start": 237.42,
+"end": 237.84
+},
+{
+"text": "it",
+"start": 237.84,
+"end": 237.94
+},
+{
+"text": "follows",
+"start": 237.94,
+"end": 238.2
+},
+{
+"text": "a",
+"start": 238.2,
+"end": 238.34
+},
+{
+"text": "Taylor",
+"start": 238.34,
+"end": 238.56
+},
+{
+"text": "rule.",
+"start": 238.56,
+"end": 238.86
+},
+{
+"text": "It",
+"start": 238.96,
+"end": 238.98
+},
+{
+"text": "responds",
+"start": 238.98,
+"end": 239.24
+},
+{
+"text": "to",
+"start": 239.24,
+"end": 239.6
+},
+{
+"text": "inflation",
+"start": 239.6,
+"end": 240.14
+},
+{
+"text": "plus",
+"start": 240.14,
+"end": 240.64
+},
+{
+"text": "the",
+"start": 240.64,
+"end": 241.0
+},
+{
+"text": "output",
+"start": 241.0,
+"end": 241.36
+},
+{
+"text": "gap",
+"start": 241.36,
+"end": 241.8
+},
+{
+"text": "plus",
+"start": 241.8,
+"end": 242.34
+},
+{
+"text": "a",
+"start": 242.34,
+"end": 242.5
+},
+{
+"text": "shock.",
+"start": 242.5,
+"end": 242.84
+},
+{
+"text": "So",
+"start": 243.44,
+"end": 243.92
+},
+{
+"text": "which",
+"start": 243.92,
+"end": 244.08
+},
+{
+"text": "equation",
+"start": 244.08,
+"end": 244.46
+},
+{
+"text": "was",
+"start": 244.46,
+"end": 244.7
+},
+{
+"text": "the",
+"start": 244.7,
+"end": 244.84
+},
+{
+"text": "tattoo?",
+"start": 244.84,
+"end": 245.1
+},
+{
+"text": "If",
+"start": 245.4,
+"end": 245.74
+},
+{
+"text": "you",
+"start": 245.74,
+"end": 245.82
+},
+{
+"text": "guessed",
+"start": 245.82,
+"end": 246.06
+},
+{
+"text": "the,",
+"start": 246.06,
+"end": 246.22
+},
+{
+"text": "let's",
+"start": 246.26,
+"end": 246.44
+},
+{
+"text": "get",
+"start": 246.44,
+"end": 246.54
+},
+{
+"text": "it",
+"start": 246.54,
+"end": 246.66
+},
+{
+"text": "set",
+"start": 246.66,
+"end": 246.92
+},
+{
+"text": "up",
+"start": 246.92,
+"end": 247.14
+},
+{
+"text": "here.",
+"start": 247.14,
+"end": 247.52
+},
+{
+"text": "If",
+"start": 247.7,
+"end": 247.8
+},
+{
+"text": "you",
+"start": 247.8,
+"end": 247.9
+},
+{
+"text": "guessed",
+"start": 247.9,
+"end": 248.12
+},
+{
+"text": "the",
+"start": 248.12,
+"end": 248.32
+},
+{
+"text": "New",
+"start": 248.32,
+"end": 248.66
+},
+{
+"text": "Keynesian",
+"start": 248.66,
+"end": 249.0
+},
+{
+"text": "Phillips",
+"start": 249.0,
+"end": 249.28
+},
+{
+"text": "curve,",
+"start": 249.28,
+"end": 249.58
+},
+{
+"text": "you",
+"start": 249.78,
+"end": 250.18
+},
+{
+"text": "were",
+"start": 250.18,
+"end": 250.34
+},
+{
+"text": "correct.",
+"start": 250.34,
+"end": 250.66
+},
+{
+"text": "I",
+"start": 251.32,
+"end": 251.5
+},
+{
+"text": "got",
+"start": 251.5,
+"end": 251.627
+},
+{
+"text": "it",
+"start": 251.627,
+"end": 251.753
+},
+{
+"text": "to",
+"start": 251.753,
+"end": 251.88
+},
+{
+"text": "celebrate",
+"start": 251.88,
+"end": 252.14
+},
+{
+"text": "my",
+"start": 252.14,
+"end": 252.32
+},
+{
+"text": "time",
+"start": 252.32,
+"end": 252.52
+},
+{
+"text": "with",
+"start": 252.52,
+"end": 252.66
+},
+{
+"text": "Team",
+"start": 252.66,
+"end": 252.84
+},
+{
+"text": "Macro,",
+"start": 252.84,
+"end": 253.26
+},
+{
+"text": "with",
+"start": 253.38,
+"end": 253.48
+},
+{
+"text": "being",
+"start": 253.48,
+"end": 253.7
+},
+{
+"text": "through",
+"start": 253.7,
+"end": 253.86
+},
+{
+"text": "the",
+"start": 253.86,
+"end": 253.98
+},
+{
+"text": "trenches",
+"start": 253.98,
+"end": 254.26
+},
+{
+"text": "of",
+"start": 254.26,
+"end": 254.48
+},
+{
+"text": "data",
+"start": 254.48,
+"end": 254.74
+},
+{
+"text": "fights,",
+"start": 254.74,
+"end": 255.14
+},
+{
+"text": "with",
+"start": 255.36,
+"end": 255.72
+},
+{
+"text": "going",
+"start": 255.72,
+"end": 255.9
+},
+{
+"text": "from",
+"start": 255.9,
+"end": 256.1
+},
+{
+"text": "EconTwitter",
+"start": 256.1,
+"end": 256.68
+},
+{
+"text": "to",
+"start": 256.68,
+"end": 256.88
+},
+{
+"text": "working",
+"start": 256.88,
+"end": 257.16
+},
+{
+"text": "for",
+"start": 257.16,
+"end": 257.48
+},
+{
+"text": "heroes",
+"start": 257.48,
+"end": 257.78
+},
+{
+"text": "like",
+"start": 257.78,
+"end": 257.98
+},
+{
+"text": "Lael",
+"start": 257.98,
+"end": 258.18
+},
+{
+"text": "Brainard",
+"start": 258.18,
+"end": 258.54
+},
+{
+"text": "in",
+"start": 258.54,
+"end": 258.6
+},
+{
+"text": "the",
+"start": 258.6,
+"end": 258.68
+},
+{
+"text": "White",
+"start": 258.68,
+"end": 258.8
+},
+{
+"text": "House.",
+"start": 258.8,
+"end": 259.12
+},
+{
+"text": "Also,",
+"start": 260.0,
+"end": 260.4
+},
+{
+"text": "it's",
+"start": 260.42,
+"end": 260.62
+},
+{
+"text": "fun",
+"start": 260.62,
+"end": 260.78
+},
+{
+"text": "when",
+"start": 260.78,
+"end": 260.92
+},
+{
+"text": "people",
+"start": 260.92,
+"end": 261.12
+},
+{
+"text": "ask",
+"start": 261.12,
+"end": 261.28
+},
+{
+"text": "me,",
+"start": 261.28,
+"end": 261.38
+},
+{
+"text": "what",
+"start": 261.42,
+"end": 261.54
+},
+{
+"text": "is",
+"start": 261.54,
+"end": 261.72
+},
+{
+"text": "that?",
+"start": 261.72,
+"end": 261.86
+},
+{
+"text": "I",
+"start": 261.86,
+"end": 261.98
+},
+{
+"text": "get",
+"start": 261.98,
+"end": 262.08
+},
+{
+"text": "to",
+"start": 262.08,
+"end": 262.18
+},
+{
+"text": "say",
+"start": 262.18,
+"end": 262.34
+},
+{
+"text": "it's",
+"start": 262.34,
+"end": 262.5
+},
+{
+"text": "an",
+"start": 262.5,
+"end": 262.58
+},
+{
+"text": "equation",
+"start": 262.58,
+"end": 262.94
+},
+{
+"text": "economists",
+"start": 262.94,
+"end": 263.4
+},
+{
+"text": "use",
+"start": 263.4,
+"end": 263.62
+},
+{
+"text": "to",
+"start": 263.62,
+"end": 263.76
+},
+{
+"text": "understand",
+"start": 263.76,
+"end": 264.14
+},
+{
+"text": "inflation",
+"start": 264.14,
+"end": 264.64
+},
+{
+"text": "that",
+"start": 265.1,
+"end": 265.5
+},
+{
+"text": "is",
+"start": 265.5,
+"end": 265.74
+},
+{
+"text": "notoriously",
+"start": 265.74,
+"end": 267.2
+},
+{
+"text": "awful",
+"start": 267.2,
+"end": 267.56
+},
+{
+"text": "at",
+"start": 267.56,
+"end": 267.86
+},
+{
+"text": "it.",
+"start": 267.86,
+"end": 268.28
+},
+{
+"text": "But",
+"start": 268.66,
+"end": 269.06
+},
+{
+"text": "there",
+"start": 269.06,
+"end": 269.2
+},
+{
+"text": "you",
+"start": 269.2,
+"end": 269.28
+},
+{
+"text": "have",
+"start": 269.28,
+"end": 269.44
+},
+{
+"text": "it.",
+"start": 269.44,
+"end": 269.54
+},
+{
+"text": "Three",
+"start": 269.62,
+"end": 269.72
+},
+{
+"text": "equations.",
+"start": 269.72,
+"end": 270.14
+},
+{
+"text": "Demand,",
+"start": 270.34,
+"end": 270.6
+},
+{
+"text": "supply,",
+"start": 270.7,
+"end": 270.92
+},
+{
+"text": "policy.",
+"start": 270.92,
+"end": 271.36
+},
+{
+"text": "That's",
+"start": 271.58,
+"end": 271.98
+},
+{
+"text": "the",
+"start": 271.98,
+"end": 272.06
+},
+{
+"text": "New",
+"start": 272.06,
+"end": 272.26
+},
+{
+"text": "Keynesian",
+"start": 272.26,
+"end": 272.46
+},
+{
+"text": "model.",
+"start": 272.46,
+"end": 272.74
+},
+{
+"text": "How",
+"start": 272.96,
+"end": 273.32
+},
+{
+"text": "do",
+"start": 273.32,
+"end": 273.38
+},
+{
+"text": "we",
+"start": 273.38,
+"end": 273.46
+},
+{
+"text": "do",
+"start": 273.46,
+"end": 273.56
+},
+{
+"text": "on",
+"start": 273.56,
+"end": 273.66
+},
+{
+"text": "time?",
+"start": 273.66,
+"end": 273.86
+}
+]
+}

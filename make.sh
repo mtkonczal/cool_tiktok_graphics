@@ -35,6 +35,11 @@ spec_refs() {
   local f="$1"
   jq -r '.series[]?.ref // empty' "$f"
   jq -r '.categories[]?.ref // empty' "$f"
+  jq -r '.maturities[]?.ref // empty' "$f"
+  # gdp-bars has no series[] of its own: GdpBarsVideo reads these fixed refs
+  if [[ "$(jq -r '.type // empty' "$f")" == "gdp-bars" ]]; then
+    printf '%s\n' gdp_growth_saar gdp_contrib_pce gdp_contrib_investment gdp_contrib_net_exports gdp_contrib_government real_gdp_level
+  fi
   if jq -e '(.annotations // []) | index("recessions")' "$f" >/dev/null 2>&1; then
     echo "recessions"
   fi
@@ -112,6 +117,14 @@ render_spec() {
     composition="BarVideo"
   elif [[ "$spec_type" == "category-bar" ]]; then
     composition="CategoryBarVideo"
+  elif [[ "$spec_type" == "yield-curve" ]]; then
+    composition="YieldCurveVideo"
+  elif [[ "$spec_type" == "year-compare" ]]; then
+    composition="YearCompareVideo"
+  elif [[ "$spec_type" == "gdp-bars" ]]; then
+    composition="GdpBarsVideo"
+  elif [[ "$spec_type" == "timed-line" ]]; then
+    composition="TimedLineVideo"
   else
     composition="LineVideo"
   fi

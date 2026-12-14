@@ -1,0 +1,95 @@
+{
+  "id": "pce-wages",
+  "type": "timed-line",
+  "theme": "butter_on_espresso",
+  "window": [
+    98.56,
+    116.89
+  ],
+  "chrome": {
+    "title": "Spending vs. wages",
+    "subtitle": "Both real, change from a year ago",
+    "changes": [
+      {
+        "at": 99.4,
+        "subtitle2": "Chart idea: Bob Elliott (@BobEUnlimited)"
+      }
+    ]
+  },
+  "freq": "monthly",
+  "range": [
+    "2023-01-01",
+    "latest"
+  ],
+  "y": {
+    "domain": [
+      -0.6,
+      4.4
+    ],
+    "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "decimals": 1,
+    "unit": "percent"
+  },
+  "series": [
+    {
+      "ref": "pce_real_yoy",
+      "label": "Spending",
+      "color": "series",
+      "draw": [
+        98.7,
+        99.6
+      ],
+      "end": {
+        "at": 102.1,
+        "position": "above",
+        "name": true
+      }
+    },
+    {
+      "ref": "wages_real_yoy",
+      "label": "Wages",
+      "color": "seriesAlt",
+      "draw": [
+        99.4,
+        101.9
+      ],
+      "end": {
+        "at": 102.1,
+        "position": "below",
+        "name": true
+      }
+    }
+  ],
+  "notes": [
+    {
+      "lines": [
+        "Saving rate {v}%",
+        "was {prev}% in Aug"
+      ],
+      "at": 104.6,
+      "x": 300,
+      "y": 1290,
+      "anchor": "start",
+      "color": "text",
+      "pill": true,
+      "ref": "saving_rate"
+    },
+    {
+      "lines": [
+        "Source: BEA, NIPA 2.3.6, 2.3.4, 2.6"
+      ],
+      "at": 99.4,
+      "x": 150,
+      "y": 606,
+      "anchor": "start",
+      "color": "dim",
+      "size": 40
+    }
+  ]
+}

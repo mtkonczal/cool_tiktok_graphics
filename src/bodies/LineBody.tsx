@@ -12,7 +12,8 @@ import {
   svgAnchor,
   xAxisTicks,
 } from "../engine/scales";
-import { Unit, fmtAxis } from "../engine/format";
+import { Unit, fmt, fmtAxis } from "../engine/format";
+import { X_PAD_HI, X_PAD_LO } from "../engine/shots";
 import { Waypoint } from "../engine/waypoints";
 import { ResolvedAnnotation } from "../engine/annotations";
 import { MARK, MAX_LABEL_SHRINK, PETROL, Palette, PLOT, ROW, STROKE, TEXTSAFE, TYPE as DEFAULT_TYPE } from "../theme";
@@ -54,6 +55,20 @@ function nearestValue(data: DataRow[], idx: number): number | null {
   return null;
 }
 
+// "endValue" mode's own value formatting, not the shared fmt() -- every
+// "count"-unit series in this registry is already thousands-of-jobs (see
+// data/series.json's payrolls_change/leisure_change/etc. notes), and this
+// project's convention for that (CategoryBarBody) is a signed "+123k", not
+// fmt()'s bare toLocaleString. Kept local rather than changing fmt() itself
+// so this doesn't alter any existing single-series waypoint's count display.
+function formatEndValue(unit: Unit, value: number, decimals: number): string {
+  if (unit === "count") {
+    const sign = value >= 0 ? "+" : "";
+    return `${sign}${Math.round(value)}k`;
+  }
+  return fmt(unit, value, decimals);
+}
+
 export const LineBody: React.FC<{
   series: LineSeries[];
   xDomain: [number, number];
@@ -76,6 +91,39 @@ export const LineBody: React.FC<{
   latestSolid?: boolean;
   waypoints?: Waypoint[];
   annotations?: ResolvedAnnotation[];
+  /** Multi-series (2+ series) label placement. "midpoint" (default) is the
+   * original behavior -- a bare title parked near the middle of the visible
+   * range. "endValue" instead pins the label to each line's own final point
+   * (persists once the line finishes drawing, unlike the mid-draw-only tip
+   * dot) and sets its text to "{title}: {formatted value}" -- for a
+   * cumulative/comparison chart where the story IS the ending gap between
+   * two lines, not their mid-chart position. Ignored in single-series mode. */
+  seriesLabelMode?: "midpoint" | "endValue";
+  /** Decimals for "endValue" mode's value formatting -- unused otherwise. */
+  endValueDecimals?: number;
+  /** "endValue" mode only: false drops the "{label}: " prefix, showing just
+   * the bare value (e.g. "26.3" instead of "Average: 26.3") -- for a chart
+   * whose lines are already distinguishable by color/position and doesn't
+   * need the name repeated at the endpoint. Defaults true (unchanged from
+   * every earlier "endValue" spec). */
+  endValueShowName?: boolean;
+  /** "endValue" mode only: 0-1 progress used to fade in the endpoint label,
+   * independent of the line's own draw-in progress -- pass the reveal's
+   * trailing hold (or whichever shot follows the draw) shot's own progress
+   * so the label stays hidden for the entire draw and only appears once the
+   * line has actually finished animating, rather than fading in partway
+   * through like a "midpoint" label does. Defaults to 1 (visible
+   * immediately) for any caller that doesn't pass it. */
+  endValueRevealProgress?: number;
+  /** "endValue" mode, 3+ series only: stack every end label as one block,
+   * ordered by value, above the highest endpoint or below the lowest, or
+   * pinned to the plot's top/bottom edge -- see LineSpec.endValueStack. Ignored for 1-2 series (their existing
+   * above/below alternation is unchanged). */
+  endValueStack?: "above" | "below" | "top" | "bottom";
+  /** Line stroke widths, defaulting to theme.ts's STROKE. LineVideo thins
+   * these across a zoom-out when a spec sets `zoomStroke` -- a dense daily
+   * series 30x zoomed out turns into a solid band at the full width. */
+  lineStroke?: { series: number; knockout: number };
   /** Pixel amount to pull the axis-tick row (rule, ticks, month/year labels)
    * up toward the title -- for a spec with no subtitle, the row this file
    * shares with every other spec (`ROW.xaxisRule`/`xaxisLabel`) leaves a
@@ -99,6 +147,12 @@ export const LineBody: React.FC<{
   waypoints = [],
   annotations = [],
   topOffset = 0,
+  seriesLabelMode = "midpoint",
+  endValueDecimals = 0,
+  endValueShowName = true,
+  endValueRevealProgress = 1,
+  endValueStack = "above",
+  lineStroke = { series: STROKE.series, knockout: STROKE.knockout },
 }) => {
   const TYPE = type;
   const xaxisRule = ROW.xaxisRule - topOffset;
@@ -128,7 +182,14 @@ export const LineBody: React.FC<{
   for (let yv = Math.ceil(yDomain[0] / yStep) * yStep; yv <= yDomain[1]; yv += yStep) yTicks.push(yv);
 
   const iLo = Math.max(0, Math.ceil(xDomain[0]));
-  const iHi = Math.min(primary.length - 1, Math.floor(xDomain[1]));
+  // Tick anchor = the window's own end, not the padded domain edge. Taking
+  // floor(xDomain[1]) put the anchor ~5% of the span PAST the window end --
+  // invisible while every window ended at "latest" (the length clamp caught
+  // it), but a window ending mid-history (nobel-unrate-2000-2019, ending
+  // Dec 2019) got a "Nov '20" end tick 11 months beyond the data.
+  const windowEnd =
+    xDomain[1] - (X_PAD_HI * (xDomain[1] - xDomain[0])) / (1 + X_PAD_LO + X_PAD_HI);
+  const iHi = Math.min(primary.length - 1, Math.floor(windowEnd + 1e-6));
   const xTicks = xAxisTicks(primary, iLo, iHi);
 
   const lastIdx = primary.length - 1;
@@ -156,6 +217,21 @@ export const LineBody: React.FC<{
           </React.Fragment>
         );
       })}
+
+      {/* Zero baseline, only when the domain actually straddles it (a series
+          that never goes negative gets no special-cased line -- this isn't
+          "always draw zero," it's "make zero unambiguous when crossing it is
+          the point"). Solid and higher-contrast than the ordinary gridlines
+          above (palette.text, not palette.grid) so it reads at a glance which
+          side of zero a line is on, e.g. gender-cumulative-2025's men line
+          dipping negative. Drawn here, inside `chrome` -- BEFORE either
+          series-count branch draws its knockout-stroke paths below -- so a
+          line crossing zero draws its own bg-colored knockout stroke on top
+          of this line at the crossing, same as it already does for every
+          other gridline. It never sits on top of a data line. */}
+      {yDomain[0] < 0 && yDomain[1] > 0 && (
+        <line x1={PLOT.left} y1={py(0, yDomain)} x2={PLOT.right} y2={py(0, yDomain)} stroke={palette.text} strokeWidth={5} />
+      )}
 
       {/* x-axis, ABOVE the plot: rule + ticks bind the year labels to the plot
           so they read as an axis rather than as a subtitle under the title. */}
@@ -238,7 +314,7 @@ export const LineBody: React.FC<{
             y1={py(h.value, yDomain)}
             x2={px(h.rightIdx, xDomain)}
             y2={py(h.value, yDomain)}
-            stroke={palette.dim}
+            stroke={h.color ?? palette.dim}
             strokeWidth={STROKE.tick}
             strokeDasharray={STROKE.dash}
           />
@@ -249,7 +325,7 @@ export const LineBody: React.FC<{
               fontSize={TYPE.axis.size / textZoom}
               fontFamily={TYPE.axis.family}
               fontWeight={TYPE.axis.weight}
-              fill={palette.dim}
+              fill={h.color ?? palette.dim}
               textAnchor={svgAnchor(haFor(h.labelIdx, xDomain))}
             >
               {h.label}
@@ -290,20 +366,29 @@ export const LineBody: React.FC<{
   const pointEls = points.map((p, i) => {
     const cx = px(p.idx, xDomain);
     const cy = py(p.value, yDomain);
-    const anchor = svgAnchor(haFor(p.idx, xDomain));
+    const anchor = p.align ?? svgAnchor(haFor(p.idx, xDomain));
     return (
       <g key={`point-${i}`} opacity={p.opacity}>
-        <circle cx={cx} cy={cy} r={MARK.waypoint / markZoom} fill={palette.accent} />
-        <circle cx={cx} cy={cy} r={MARK.waypointCore / markZoom} fill={palette.bg} />
-        <line x1={cx} y1={cy - MARK.waypoint / markZoom} x2={cx} y2={cy - POINT_LEADER} stroke={palette.dim} strokeWidth={STROKE.tick} />
+        {/* Full size regardless of zoom: a point placed during a 30x
+            zoom-out would otherwise shrink to a sub-pixel dot with an
+            unreadable label. No spec used point annotations before this. */}
+        <circle cx={cx} cy={cy} r={MARK.waypoint} fill={p.color ?? palette.accent} />
+        <circle cx={cx} cy={cy} r={MARK.waypointCore} fill={palette.bg} />
+        {p.label && (
+          <line x1={cx} y1={cy - MARK.waypoint} x2={cx} y2={cy - POINT_LEADER} stroke={palette.dim} strokeWidth={STROKE.tick} />
+        )}
         <text
           x={cx}
           y={cy - POINT_LEADER - 10}
-          fontSize={TYPE.date.size / textZoom}
+          fontSize={TYPE.date.size}
           fontFamily={TYPE.date.family}
-          fontWeight={TYPE.date.weight}
-          fill={palette.text}
+          fontWeight={700}
+          fill={p.color ?? palette.text}
           textAnchor={anchor}
+          paintOrder="stroke"
+          stroke={palette.bg}
+          strokeWidth={6}
+          strokeLinejoin="round"
         >
           {p.label}
         </text>
@@ -343,8 +428,8 @@ export const LineBody: React.FC<{
         {/* the series: knockout stroke, then the real one */}
         {d && (
           <>
-            <path d={d} fill="none" stroke={palette.bg} strokeWidth={STROKE.knockout} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={d} fill="none" stroke={palette.series} strokeWidth={STROKE.series} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} fill="none" stroke={palette.bg} strokeWidth={lineStroke.knockout} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} fill="none" stroke={palette.series} strokeWidth={lineStroke.series} strokeLinecap="round" strokeLinejoin="round" />
           </>
         )}
 
@@ -664,6 +749,11 @@ export const LineBody: React.FC<{
   const frac = ease(Math.min(Math.max(tipExact / lastIdx, 0), 1));
   const labelIdx = Math.round((iLo + iHi) / 2);
   const labelOpacity = Math.min(frac / LABEL_FADE_FRAC, 1);
+  // "endValue" labels use their own opacity, gated on endValueRevealProgress
+  // (typically the trailing hold shot's progress) rather than the draw-in
+  // frac above -- they should stay invisible for the whole draw and only
+  // fade in once the line has actually finished animating.
+  const endLabelOpacity = Math.min(endValueRevealProgress / 0.2, 1);
 
   const renderLine = (s: LineSeries): { el: React.ReactNode; tipVal: Point | null } => {
     const { runs, tipVal } = buildRuns(s.data, i0, tipExact);
@@ -673,11 +763,14 @@ export const LineBody: React.FC<{
       <React.Fragment key={s.label ?? color}>
         {d && (
           <>
-            <path d={d} fill="none" stroke={palette.bg} strokeWidth={STROKE.knockout} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={d} fill="none" stroke={color} strokeWidth={STROKE.series} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} fill="none" stroke={palette.bg} strokeWidth={lineStroke.knockout} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} fill="none" stroke={color} strokeWidth={lineStroke.series} strokeLinecap="round" strokeLinejoin="round" />
           </>
         )}
-        {tipVal && !atLatest && (
+        {/* In "endValue" mode the dot marks the line's own resting endpoint
+            (the story is the final value, not the draw-in), so it stays
+            once atLatest instead of disappearing like the mid-draw tip. */}
+        {tipVal && (!atLatest || seriesLabelMode === "endValue") && (
           <>
             <circle cx={px(tipVal[0], xDomain)} cy={py(tipVal[1], yDomain)} r={MARK.waypoint + 2} fill={color} />
             <circle cx={px(tipVal[0], xDomain)} cy={py(tipVal[1], yDomain)} r={MARK.waypointCore} fill={palette.bg} />
@@ -717,15 +810,94 @@ export const LineBody: React.FC<{
     );
   };
 
+  // "endValue" mode: label pinned to the line's own final point, text
+  // growing LEFTWARD from just past the dot (anchor "end") rather than
+  // rightward -- the dot sits at xDomain's own right edge (PLOT.right), and
+  // this frame's safe-zone margin past PLOT.right isn't wide enough for a
+  // string like "Women: +765k" to grow into without clipping. Growing left
+  // means it can overlap the line's own tail instead, which the existing
+  // bg-colored stroke halo (same trick "midpoint" mode already uses) keeps
+  // legible regardless of what's underneath.
+  const renderEndLabel = (s: LineSeries, tipVal: Point | null, side: "above" | "below", yOverride?: number) => {
+    if (!s.label || !tipVal) return null;
+    const cx = px(tipVal[0], xDomain);
+    const cy = py(tipVal[1], yDomain);
+    const y = yOverride ?? (side === "above" ? cy - LABEL_GAP * 0.6 : cy + LABEL_GAP * 0.6);
+    const color = s.color ?? palette.series;
+    const value = formatEndValue(unit, tipVal[1], endValueDecimals);
+    const text = endValueShowName ? `${s.label}: ${value}` : value;
+    return (
+      <text
+        key={s.label}
+        x={cx - MARK.waypoint - 22}
+        y={y}
+        textAnchor="end"
+        fontFamily={TYPE.subtitle.family}
+        fontSize={TYPE.subtitle.size}
+        fontWeight={700}
+        fill={color}
+        opacity={endLabelOpacity}
+        paintOrder="stroke"
+        stroke={palette.bg}
+        strokeWidth={6}
+        strokeLinejoin="round"
+      >
+        {text}
+      </text>
+    );
+  };
+
+  const rendered = series.map((s) => renderLine(s));
+
+  // 3+ series "endValue": one stacked block, highest end value on top, so
+  // labels can't collide however close the line ends are. "above"/"below"
+  // anchor it just past the highest/lowest endpoint (the same 0.6 *
+  // LABEL_GAP offset a 2-series label uses from its own dot); "top"/
+  // "bottom" pin it to the plot's own edge, still right-aligned at the
+  // endpoints, for when the lines' recent history fills the space next to
+  // their ends (found rendering native-nominal-wage-growth).
+  const stackedEndLabels = () => {
+    const items = series
+      .map((s, i) => ({ s, tip: rendered[i].tipVal }))
+      .filter((it): it is { s: LineSeries; tip: Point } => !!it.s.label && it.tip !== null)
+      .sort((a, b) => b.tip[1] - a.tip[1]);
+    if (!items.length) return null;
+    const lineH = TYPE.subtitle.size * 1.2;
+    const firstY =
+      endValueStack === "above"
+        ? py(items[0].tip[1], yDomain) - LABEL_GAP * 0.6 - (items.length - 1) * lineH
+        : endValueStack === "below"
+          ? py(items[items.length - 1].tip[1], yDomain) + LABEL_GAP * 0.6 + TYPE.subtitle.size * 0.75
+          : endValueStack === "top"
+            ? PLOT.top + TYPE.subtitle.size
+            : PLOT.bottom - (items.length - 1) * lineH;
+    return items.map((it, k) => renderEndLabel(it.s, it.tip, "above", firstY + k * lineH));
+  };
+
   return (
     <>
       {bandEls}
       {chrome}
       {hlineEls}
       {vlineEls}
-      {series.map((s) => renderLine(s).el)}
-      {series.map((s, i) => renderLabel(s, i % 2 === 0 ? "below" : "above"))}
-      {pointEls}
+      {/* Mid-zoom-out, the older history is already in the path while the
+          x-domain is still easing wider, so the line would otherwise run
+          off the plot's left edge and over the y-axis labels (found
+          rendering treasury-10y-30y-zoomout; prime-epop-zoomout did the
+          same). Settled frames are unaffected: windowGeom's 2% left pad
+          keeps the line's own start right of PLOT.left, inside this clip. */}
+      <clipPath id="line-plot-clip">
+        <rect x={PLOT.left - STROKE.knockout / 2} y={0} width={10000} height={10000} />
+      </clipPath>
+      <g clipPath="url(#line-plot-clip)">
+        {rendered.map((r) => r.el)}
+        {pointEls}
+      </g>
+      {seriesLabelMode === "endValue"
+        ? series.length > 2
+          ? stackedEndLabels()
+          : series.map((s, i) => renderEndLabel(s, rendered[i].tipVal, i % 2 === 0 ? "below" : "above"))
+        : series.map((s, i) => renderLabel(s, i % 2 === 0 ? "below" : "above"))}
       {freeEls}
     </>
   );

@@ -1,0 +1,35 @@
+{
+  "id": "cpi-2026-09-prices-by-category",
+  "type": "category-bar",
+  "theme": "butter_on_espresso",
+  "chrome": {
+    "title": "Prices, Past Year",
+    "subtitle": "Change from September 2025"
+  },
+  "categories": [
+    {
+      "ref": "energy_yoy",
+      "label": "Energy",
+      "revealAt": 0.4
+    },
+    {
+      "ref": "airfares_yoy",
+      "label": "Airfares",
+      "revealAt": 6.3
+    },
+    {
+      "ref": "core_services_yoy",
+      "label": "Services (ex. energy)",
+      "revealAt": 11.2
+    },
+    {
+      "ref": "cpi_yoy",
+      "label": "All items",
+      "revealAt": 12.8,
+      "color": "accent"
+    }
+  ],
+  "displayDecimals": 1,
+  "revealSeconds": 13.5,
+  "holdSeconds": 1.6
+}

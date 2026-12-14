@@ -1,0 +1,40 @@
+{
+  "id": "cpi-2026-09-real-wages-yoy",
+  "theme": "butter_on_espresso",
+  "series": [
+    {
+      "ref": "real_ahe_yoy"
+    }
+  ],
+  "chrome": {
+    "title": "Real Wages",
+    "subtitle": "Hourly pay after inflation, change from a year earlier"
+  },
+  "window": [
+    "2024-01-01",
+    "latest"
+  ],
+  "waypoints": [
+    "latest"
+  ],
+  "waypointAnchor": "max",
+  "displayDecimals": 1,
+  "annotations": [
+    {
+      "kind": "hline",
+      "value": "0",
+      "label": "No change",
+      "labelAt": "2024-02-01"
+    }
+  ],
+  "shots": [
+    {
+      "kind": "draw",
+      "seconds": 2.5
+    },
+    {
+      "kind": "hold",
+      "seconds": 6.9
+    }
+  ]
+}

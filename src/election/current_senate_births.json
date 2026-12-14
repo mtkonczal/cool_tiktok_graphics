@@ -1,0 +1,508 @@
+{
+ "source": "https://en.wikipedia.org/wiki/List_of_current_United_States_senators",
+ "wikipedia_revid": 1383815720,
+ "retrieved": "2026-11-05",
+ "note": "Born column of the current-senators table (100 rows). Parsed from the page HTML's bday spans, not hand-typed. Name field is Wikipedia's sort key (Last, First).",
+ "senators": [
+  {
+   "name": "Tuberville, Tommy",
+   "state": "Alabama",
+   "born": "1954-09-18"
+  },
+  {
+   "name": "Britt, Katie",
+   "state": "Alabama",
+   "born": "1982-02-02"
+  },
+  {
+   "name": "Murkowski, Lisa",
+   "state": "Alaska",
+   "born": "1957-05-22"
+  },
+  {
+   "name": "Sullivan, Dan",
+   "state": "Alaska",
+   "born": "1964-11-13"
+  },
+  {
+   "name": "Kelly, Mark",
+   "state": "Arizona",
+   "born": "1964-02-21"
+  },
+  {
+   "name": "Gallego, Ruben",
+   "state": "Arizona",
+   "born": "1979-11-20"
+  },
+  {
+   "name": "Boozman, John",
+   "state": "Arkansas",
+   "born": "1950-12-10"
+  },
+  {
+   "name": "Cotton, Tom",
+   "state": "Arkansas",
+   "born": "1977-05-13"
+  },
+  {
+   "name": "Padilla, Alex",
+   "state": "California",
+   "born": "1973-03-22"
+  },
+  {
+   "name": "Schiff, Adam",
+   "state": "California",
+   "born": "1960-06-22"
+  },
+  {
+   "name": "Bennet, Michael",
+   "state": "Colorado",
+   "born": "1964-11-28"
+  },
+  {
+   "name": "Hickenlooper, John",
+   "state": "Colorado",
+   "born": "1952-02-07"
+  },
+  {
+   "name": "Blumenthal, Richard",
+   "state": "Connecticut",
+   "born": "1946-02-13"
+  },
+  {
+   "name": "Murphy, Chris",
+   "state": "Connecticut",
+   "born": "1973-08-03"
+  },
+  {
+   "name": "Coons, Chris",
+   "state": "Delaware",
+   "born": "1963-09-09"
+  },
+  {
+   "name": "Blunt Rochester, Lisa",
+   "state": "Delaware",
+   "born": "1962-02-10"
+  },
+  {
+   "name": "Scott, Rick",
+   "state": "Florida",
+   "born": "1952-12-01"
+  },
+  {
+   "name": "Moody, Ashley",
+   "state": "Florida",
+   "born": "1975-03-28"
+  },
+  {
+   "name": "Ossoff, Jon",
+   "state": "Georgia",
+   "born": "1987-02-16"
+  },
+  {
+   "name": "Warnock, Raphael",
+   "state": "Georgia",
+   "born": "1969-07-23"
+  },
+  {
+   "name": "Schatz, Brian",
+   "state": "Hawaii",
+   "born": "1972-10-20"
+  },
+  {
+   "name": "Hirono, Mazie",
+   "state": "Hawaii",
+   "born": "1947-11-03"
+  },
+  {
+   "name": "Crapo, Mike",
+   "state": "Idaho",
+   "born": "1951-05-20"
+  },
+  {
+   "name": "Risch, Jim",
+   "state": "Idaho",
+   "born": "1943-05-03"
+  },
+  {
+   "name": "Durbin, Dick",
+   "state": "Illinois",
+   "born": "1944-11-21"
+  },
+  {
+   "name": "Duckworth, Tammy",
+   "state": "Illinois",
+   "born": "1968-03-12"
+  },
+  {
+   "name": "Young, Todd",
+   "state": "Indiana",
+   "born": "1972-08-24"
+  },
+  {
+   "name": "Banks, Jim",
+   "state": "Indiana",
+   "born": "1979-07-16"
+  },
+  {
+   "name": "Grassley, Chuck",
+   "state": "Iowa",
+   "born": "1933-09-17"
+  },
+  {
+   "name": "Ernst, Joni",
+   "state": "Iowa",
+   "born": "1970-07-01"
+  },
+  {
+   "name": "Moran, Jerry",
+   "state": "Kansas",
+   "born": "1954-05-29"
+  },
+  {
+   "name": "Marshall, Roger",
+   "state": "Kansas",
+   "born": "1960-08-09"
+  },
+  {
+   "name": "McConnell, Mitch",
+   "state": "Kentucky",
+   "born": "1942-02-20"
+  },
+  {
+   "name": "Paul, Rand",
+   "state": "Kentucky",
+   "born": "1963-01-07"
+  },
+  {
+   "name": "Cassidy, Bill",
+   "state": "Louisiana",
+   "born": "1957-09-28"
+  },
+  {
+   "name": "Kennedy, John",
+   "state": "Louisiana",
+   "born": "1951-11-21"
+  },
+  {
+   "name": "Collins, Susan",
+   "state": "Maine",
+   "born": "1952-12-07"
+  },
+  {
+   "name": "King, Angus",
+   "state": "Maine",
+   "born": "1944-03-31"
+  },
+  {
+   "name": "Van Hollen, Chris",
+   "state": "Maryland",
+   "born": "1959-01-10"
+  },
+  {
+   "name": "Alsobrooks, Angela",
+   "state": "Maryland",
+   "born": "1971-02-23"
+  },
+  {
+   "name": "Warren, Elizabeth",
+   "state": "Massachusetts",
+   "born": "1949-06-22"
+  },
+  {
+   "name": "Markey, Ed",
+   "state": "Massachusetts",
+   "born": "1946-07-11"
+  },
+  {
+   "name": "Peters, Gary",
+   "state": "Michigan",
+   "born": "1958-12-01"
+  },
+  {
+   "name": "Slotkin, Elissa",
+   "state": "Michigan",
+   "born": "1976-07-10"
+  },
+  {
+   "name": "Klobuchar, Amy",
+   "state": "Minnesota",
+   "born": "1960-05-25"
+  },
+  {
+   "name": "Smith, Tina",
+   "state": "Minnesota",
+   "born": "1958-03-04"
+  },
+  {
+   "name": "Wicker, Roger",
+   "state": "Mississippi",
+   "born": "1951-07-05"
+  },
+  {
+   "name": "Hyde-Smith, Cindy",
+   "state": "Mississippi",
+   "born": "1959-05-10"
+  },
+  {
+   "name": "Hawley, Josh",
+   "state": "Missouri",
+   "born": "1979-12-31"
+  },
+  {
+   "name": "Schmitt, Eric",
+   "state": "Missouri",
+   "born": "1975-06-20"
+  },
+  {
+   "name": "Daines, Steve",
+   "state": "Montana",
+   "born": "1962-08-20"
+  },
+  {
+   "name": "Sheehy, Tim",
+   "state": "Montana",
+   "born": "1985-11-18"
+  },
+  {
+   "name": "Fischer, Deb",
+   "state": "Nebraska",
+   "born": "1951-03-01"
+  },
+  {
+   "name": "Ricketts, Pete",
+   "state": "Nebraska",
+   "born": "1964-08-19"
+  },
+  {
+   "name": "Cortez Masto, Catherine",
+   "state": "Nevada",
+   "born": "1964-03-29"
+  },
+  {
+   "name": "Rosen, Jacky",
+   "state": "Nevada",
+   "born": "1957-08-02"
+  },
+  {
+   "name": "Shaheen, Jeanne",
+   "state": "New Hampshire",
+   "born": "1947-01-28"
+  },
+  {
+   "name": "Hassan, Maggie",
+   "state": "New Hampshire",
+   "born": "1958-02-27"
+  },
+  {
+   "name": "Booker, Cory",
+   "state": "New Jersey",
+   "born": "1969-04-27"
+  },
+  {
+   "name": "Kim, Andy",
+   "state": "New Jersey",
+   "born": "1982-07-12"
+  },
+  {
+   "name": "Heinrich, Martin",
+   "state": "New Mexico",
+   "born": "1971-10-17"
+  },
+  {
+   "name": "Luján, Ben Ray",
+   "state": "New Mexico",
+   "born": "1972-06-07"
+  },
+  {
+   "name": "Schumer, Chuck",
+   "state": "New York",
+   "born": "1950-11-23"
+  },
+  {
+   "name": "Gillibrand, Kirsten",
+   "state": "New York",
+   "born": "1966-12-09"
+  },
+  {
+   "name": "Tillis, Thom",
+   "state": "North Carolina",
+   "born": "1960-08-30"
+  },
+  {
+   "name": "Budd, Ted",
+   "state": "North Carolina",
+   "born": "1971-10-21"
+  },
+  {
+   "name": "Hoeven, John",
+   "state": "North Dakota",
+   "born": "1957-03-13"
+  },
+  {
+   "name": "Cramer, Kevin",
+   "state": "North Dakota",
+   "born": "1961-01-21"
+  },
+  {
+   "name": "Moreno, Bernie",
+   "state": "Ohio",
+   "born": "1967-02-14"
+  },
+  {
+   "name": "Husted, Jon",
+   "state": "Ohio",
+   "born": "1967-08-25"
+  },
+  {
+   "name": "Lankford, James",
+   "state": "Oklahoma",
+   "born": "1968-03-04"
+  },
+  {
+   "name": "Armstrong, Alan",
+   "state": "Oklahoma",
+   "born": "1962-07-11"
+  },
+  {
+   "name": "Wyden, Ron",
+   "state": "Oregon",
+   "born": "1949-05-03"
+  },
+  {
+   "name": "Merkley, Jeff",
+   "state": "Oregon",
+   "born": "1956-10-24"
+  },
+  {
+   "name": "Fetterman, John",
+   "state": "Pennsylvania",
+   "born": "1969-08-15"
+  },
+  {
+   "name": "McCormick, Dave",
+   "state": "Pennsylvania",
+   "born": "1965-08-17"
+  },
+  {
+   "name": "Reed, Jack",
+   "state": "Rhode Island",
+   "born": "1949-11-12"
+  },
+  {
+   "name": "Whitehouse, Sheldon",
+   "state": "Rhode Island",
+   "born": "1955-10-20"
+  },
+  {
+   "name": "Scott, Tim",
+   "state": "South Carolina",
+   "born": "1965-09-19"
+  },
+  {
+   "name": "0 South Carolina",
+   "state": "South Carolina",
+   "born": "1964-06-12"
+  },
+  {
+   "name": "Thune, John",
+   "state": "South Dakota",
+   "born": "1961-01-07"
+  },
+  {
+   "name": "Rounds, Mike",
+   "state": "South Dakota",
+   "born": "1954-10-24"
+  },
+  {
+   "name": "Blackburn, Marsha",
+   "state": "Tennessee",
+   "born": "1952-06-06"
+  },
+  {
+   "name": "Hagerty, Bill",
+   "state": "Tennessee",
+   "born": "1959-08-14"
+  },
+  {
+   "name": "Cornyn, John",
+   "state": "Texas",
+   "born": "1952-02-02"
+  },
+  {
+   "name": "Cruz, Ted",
+   "state": "Texas",
+   "born": "1970-12-22"
+  },
+  {
+   "name": "Lee, Mike",
+   "state": "Utah",
+   "born": "1971-06-04"
+  },
+  {
+   "name": "Curtis, John",
+   "state": "Utah",
+   "born": "1960-05-10"
+  },
+  {
+   "name": "Sanders, Bernie",
+   "state": "Vermont",
+   "born": "1941-09-08"
+  },
+  {
+   "name": "Welch, Peter",
+   "state": "Vermont",
+   "born": "1947-05-02"
+  },
+  {
+   "name": "Warner, Mark",
+   "state": "Virginia",
+   "born": "1954-12-15"
+  },
+  {
+   "name": "Kaine, Tim",
+   "state": "Virginia",
+   "born": "1958-02-26"
+  },
+  {
+   "name": "Murray, Patty",
+   "state": "Washington",
+   "born": "1950-10-11"
+  },
+  {
+   "name": "Cantwell, Maria",
+   "state": "Washington",
+   "born": "1958-10-13"
+  },
+  {
+   "name": "Capito, Shelley Moore",
+   "state": "West Virginia",
+   "born": "1953-11-26"
+  },
+  {
+   "name": "Justice, Jim",
+   "state": "West Virginia",
+   "born": "1951-04-27"
+  },
+  {
+   "name": "Johnson, Ron",
+   "state": "Wisconsin",
+   "born": "1955-04-08"
+  },
+  {
+   "name": "Baldwin, Tammy",
+   "state": "Wisconsin",
+   "born": "1962-02-11"
+  },
+  {
+   "name": "Barrasso, John",
+   "state": "Wyoming",
+   "born": "1952-07-21"
+  },
+  {
+   "name": "Lummis, Cynthia",
+   "state": "Wyoming",
+   "born": "1954-09-10"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "native-job-finding-rate",
+  "theme": "butter_on_espresso",
+  "series": [{ "ref": "native_job_finding_rate" }],
+  "chrome": {
+    "title": "Job-Finding Rate",
+    "subtitle": "Unemployed native-born, 25–54, 12-mo avg"
+  },
+  "window": ["2018-01-01", "latest"],
+  "displayDecimals": 1,
+  "waypoints": ["latest"],
+  "waypointBelowDot": "latest",
+  "waypointHideDate": ["latest"],
+  "annotations": [
+    { "kind": "vline", "at": "2025-01-01", "label": "Trump takes office" }
+  ],
+  "shots": [
+    { "kind": "draw", "seconds": 4.0 },
+    { "kind": "hold", "seconds": 6.0 }
+  ]
+}

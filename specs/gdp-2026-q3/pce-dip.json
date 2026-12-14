@@ -1,0 +1,61 @@
+{
+  "id": "pce-dip",
+  "type": "timed-line",
+  "theme": "butter_on_espresso",
+  "window": [
+    28.4,
+    35.6
+  ],
+  "chrome": {
+    "title": "Consumer spending",
+    "subtitle": "Real PCE, change from a year ago"
+  },
+  "freq": "monthly",
+  "range": [
+    "2023-01-01",
+    "latest"
+  ],
+  "y": {
+    "domain": [
+      0.8,
+      4.4
+    ],
+    "ticks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "decimals": 1,
+    "unit": "percent"
+  },
+  "series": [
+    {
+      "ref": "pce_real_yoy",
+      "label": "Spending",
+      "color": "series",
+      "draw": [
+        28.5,
+        30.4
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "series": 0,
+      "find": "min",
+      "between": [
+        "2025-06-01",
+        "latest"
+      ],
+      "at": 30.4,
+      "until": 35.4,
+      "lines": [
+        "Spending dip",
+        "{v} in {date}"
+      ],
+      "position": "below",
+      "color": "accent"
+    }
+  ]
+}

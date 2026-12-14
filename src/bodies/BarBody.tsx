@@ -100,6 +100,14 @@ export const BarBody: React.FC<{
    * disappears, leaving the light fill contrasting against that same
    * background on its own. */
   stacked?: boolean;
+  /** Single-series, non-stacked only: a second line of text per bar, below
+   * the primary `fmt()` value -- e.g. a raw job count alongside a percentage-
+   * point value ("+102.4pp" / "(+619k jobs)"), matching a source chart that
+   * already pairs the two. Index-aligned with `groups`; `undefined` for a
+   * given index renders no second line. Ignored for 2+ series or `stacked`,
+   * same as `negativeColor`/`barColors` above -- those chart shapes don't
+   * have a single per-bar value to caption. */
+  subLabels?: (string | undefined)[];
   /** Pixel amount to pull the axis-tick row and legend up toward the title
    * -- see LineBody's identical prop for why (a subtitle-less spec leaves a
    * bare title with nothing under it until the tick row). Only header-area
@@ -119,6 +127,7 @@ export const BarBody: React.FC<{
   barColors,
   regimes,
   stacked = false,
+  subLabels,
   topOffset = 0,
 }) => {
   const TYPE = type;
@@ -237,8 +246,13 @@ export const BarBody: React.FC<{
         );
       })}
 
-      {/* zero baseline, heavier than the other gridlines -- bars grow from here */}
-      <line x1={PLOT.left} y1={zeroY} x2={PLOT.right} y2={zeroY} stroke={palette.dim} strokeWidth={STROKE.tick} />
+      {/* zero baseline -- bars grow from here. Solid and high-contrast (palette.text,
+          not palette.dim) and noticeably thicker than a gridline (5px vs
+          STROKE.grid's 2.5px), so a diverging chart (stacked or signed bars) reads
+          unambiguously which side of zero a bar/segment falls on at a glance --
+          palette.dim at STROKE.tick (3px) read too close to the ordinary gridlines
+          to serve as that reference on gender-jobs-stacked.json. */}
+      <line x1={PLOT.left} y1={zeroY} x2={PLOT.right} y2={zeroY} stroke={palette.text} strokeWidth={5} />
 
       {/* x-axis month ticks, above the plot per this repo's time-axis convention */}
       <line x1={PLOT.left} y1={xaxisRule} x2={PLOT.right} y2={xaxisRule} stroke={palette.grid} strokeWidth={STROKE.grid} />
@@ -335,6 +349,8 @@ export const BarBody: React.FC<{
               const labelY = v >= 0 ? y - 14 : y + TYPE.value.size * 0.7;
               const barColorOverride = si === 0 ? barColors?.[gi] : undefined;
               const fill = barColorOverride ?? (signColored && v < 0 ? negativeColor! : seriesColors[si]);
+              const subLabel = si === 0 ? subLabels?.[gi] : undefined;
+              const labelOpacity = (localProgress - 0.85) / 0.15;
               return (
                 <React.Fragment key={`bar-${gi}-${si}`}>
                   <rect x={x} y={top} width={barW} height={height} fill={fill} rx={3} />
@@ -347,9 +363,23 @@ export const BarBody: React.FC<{
                       fontWeight={TYPE.value.weight}
                       fill={palette.text}
                       textAnchor="middle"
-                      opacity={(localProgress - 0.85) / 0.15}
+                      opacity={labelOpacity}
                     >
                       {fmt(unit, v, decimals)}
+                    </text>
+                  )}
+                  {localProgress > 0.85 && subLabel && (
+                    <text
+                      x={x + barW / 2}
+                      y={v >= 0 ? labelY - TYPE.axis.size * 0.68 * 0.95 : labelY + TYPE.axis.size * 0.68 * 0.95}
+                      fontSize={TYPE.axis.size * 0.5}
+                      fontFamily={TYPE.value.family}
+                      fontWeight={TYPE.value.weight}
+                      fill={palette.dim}
+                      textAnchor="middle"
+                      opacity={labelOpacity}
+                    >
+                      {subLabel}
                     </text>
                   )}
                 </React.Fragment>

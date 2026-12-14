@@ -1,0 +1,15 @@
+{
+  "name": "treasury_2y",
+  "source": "fred_treasury",
+  "fetched_at": "2026-09-26T20:59:22Z",
+  "units": "percent",
+  "decimals": 2,
+  "row_count": 13129,
+  "first_date": "1976-06-01",
+  "last_date": "2026-09-25",
+  "last_value": 4.81,
+  "fred_id": "DGS2",
+  "treasury_col": "2 Yr",
+  "treasury_appended_dates": ["2026-09-25"],
+  "frequency": "daily"
+}

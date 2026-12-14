@@ -1,0 +1,13 @@
+{
+  "id": "pce-inflation-iran-war",
+  "series": [{ "ref": "pce_6m_annualized" }],
+  "window": ["2026-01-01", "latest"],
+  "waypoints": ["latest"],
+  "annotations": [
+    { "kind": "vline", "at": "2026-02-01", "label": "Iran War begins" }
+  ],
+  "shots": [
+    { "kind": "draw", "seconds": 2.0 },
+    { "kind": "hold", "seconds": 5.0 }
+  ]
+}
